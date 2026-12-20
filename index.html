@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Sriram Raja — Python, ML, n8n & Data Dashboards</title>
+<meta name="description" content="Portfolio of Sriram Raja, Chennai-based Python developer working across machine learning, n8n automation, web development and data dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef2f8; --bg2:#e2e9f5; --panel:rgba(255,255,255,.82); --panel-solid:#ffffff;
+  --ink:#0b1526; --muted:#52637c; --line:rgba(11,21,38,.12);
+  --cyan:#0891b2; --violet:#7c3aed; --lime:#65a30d; --amber:#d97706; --pink:#db2777;
+  --glow:rgba(8,145,178,.25); --shadow:0 24px 60px rgba(15,35,70,.16);
+  --chip:rgba(11,21,38,.06); --term:#0b1526; --term-ink:#a5f3fc;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#050914; --bg2:#0a1122; --panel:rgba(13,22,42,.78); --panel-solid:#0d162a;
+    --ink:#eef4ff; --muted:#9db0cc; --line:rgba(148,184,255,.16);
+    --cyan:#22d3ee; --violet:#a78bfa; --lime:#a3e635; --amber:#fbbf24; --pink:#f472b6;
+    --glow:rgba(34,211,238,.28); --shadow:0 24px 70px rgba(0,0,0,.5);
+    --chip:rgba(148,184,255,.09); --term:#04070f; --term-ink:#a5f3fc;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Sora",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+::selection{background:var(--cyan);color:#04121a}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.75}
+.grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 70px}
+
+/* nav */
+nav{position:sticky;top:12px;z-index:50;display:flex;align-items:center;gap:14px;margin-top:14px;
+  padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.logo-badge{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#04121a;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 24px var(--glow)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:10px 12px;border-radius:10px;transition:.25s}
+.nav-links a:hover{color:var(--ink);background:var(--chip)}
+.nav-cta{text-decoration:none;font-size:14px;font-weight:700;padding:11px 18px;border-radius:11px;color:#04121a;
+  background:linear-gradient(135deg,var(--cyan),var(--lime));transition:.25s;white-space:nowrap}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px var(--glow)}
+@media(max-width:720px){.nav-links{display:none}.nav-cta{margin-left:auto}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 40px}
+@media(max-width:920px){.hero{grid-template-columns:1fr;padding-top:40px;gap:34px}}
+.status{display:inline-flex;align-items:center;gap:9px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;
+  padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(163,230,53,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
+h1{font-size:clamp(44px,7.2vw,76px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 6px;font-weight:800}
+h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:gradShift 6s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.role-line{font-family:"JetBrains Mono",monospace;font-size:clamp(15px,2.4vw,19px);color:var(--cyan);min-height:28px;margin:10px 0 16px;font-weight:600}
+.caret{display:inline-block;width:9px;height:1.05em;background:var(--cyan);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{color:var(--muted);font-size:17px;line-height:1.65;max-width:54ch;margin:0 0 26px}
+.lede strong{color:var(--ink)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;padding:15px 24px;border-radius:14px;transition:.25s;border:1px solid transparent}
+.btn-primary{color:#04121a;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#fff;box-shadow:0 14px 36px var(--glow)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 44px var(--glow)}
+.btn-ghost{border-color:var(--line);background:var(--panel);color:var(--ink)}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted)}
+.hero-meta span{display:inline-flex;gap:7px;align-items:center}
+.hero-meta b{color:var(--ink)}
+
+/* doodle dolls */
+.doodles{display:flex;align-items:flex-end;gap:6px;margin:0 0 20px;position:relative;max-width:430px}
+.doll-wrap{position:relative;flex:1;max-width:132px;text-align:center;animation:bob 3.2s ease-in-out infinite}
+.doll-wrap:nth-of-type(2){animation-delay:-1.1s}
+.doll-wrap:nth-of-type(3){animation-delay:-2.2s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+.doll{width:100%;height:auto;display:block;overflow:visible}
+.doll .outline{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.doll .fill-soft{stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.doll .eye{fill:var(--ink)}
+.doll .cheek{fill:var(--pink);opacity:.45}
+.doll .wave-arm{transform-origin:88px 82px;animation:waveArm 1.5s ease-in-out infinite}
+.doll-wrap:nth-of-type(2) .wave-arm{animation-delay:-.5s}
+.doll-wrap:nth-of-type(3) .wave-arm{animation-delay:-1s}
+@keyframes waveArm{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-24deg)}}
+.bubble{position:absolute;top:-8px;right:-4px;z-index:2;font-family:"Caveat",cursive;font-weight:700;font-size:25px;line-height:1;
+  color:var(--ink);background:var(--panel-solid);border:2.4px solid var(--ink);border-radius:16px 18px 15px 17px;
+  padding:5px 13px 8px;transform:rotate(4deg);box-shadow:3px 3px 0 rgba(11,21,38,.18);animation:popIn .55s cubic-bezier(.2,.9,.3,1.4) both;white-space:nowrap}
+.bubble::after{content:"";position:absolute;left:16px;bottom:-9px;width:13px;height:13px;background:var(--panel-solid);
+  border-right:2.4px solid var(--ink);border-bottom:2.4px solid var(--ink);transform:rotate(48deg) skew(12deg,12deg);border-bottom-right-radius:4px}
+.doll-wrap:nth-of-type(1) .bubble{color:var(--cyan);animation-delay:.15s}
+.doll-wrap:nth-of-type(2) .bubble{color:var(--pink);transform:rotate(-4deg);animation-delay:.45s}
+.doll-wrap:nth-of-type(3) .bubble{color:var(--amber);animation-delay:.75s;font-size:23px}
+@keyframes popIn{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
+.doodle-star{position:absolute;font-family:"Caveat",cursive;color:var(--amber);font-size:26px;animation:bob 2.6s ease-in-out infinite;pointer-events:none}
+@media(max-width:480px){.doodles{max-width:340px;gap:2px}.bubble{font-size:21px;padding:4px 10px 6px;right:-8px}.doll-wrap:nth-of-type(3) .bubble{font-size:19px}}
+
+/* workflow visualisation (automation projects) */
+.flow{display:flex;align-items:center;gap:0;padding:8px 2px 4px}
+.flow-node{flex:1;text-align:center;position:relative;z-index:1}
+.flow-node .node-ic{width:46px;height:46px;margin:0 auto 8px;border-radius:15px;display:grid;place-items:center;
+  border:2px dashed currentColor;background:var(--panel-solid);animation:bob 3.4s ease-in-out infinite}
+.flow-node:nth-child(3) .node-ic{animation-delay:-1.1s}
+.flow-node:nth-child(5) .node-ic{animation-delay:-2.2s}
+.flow-node .node-ic svg{width:22px;height:22px}
+.flow-node span{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);line-height:1.35}
+.flow-link{flex:.7;height:3px;border-radius:99px;margin-bottom:30px;position:relative;overflow:hidden;background:var(--line)}
+.flow-link::after{content:"";position:absolute;inset:0;width:45%;border-radius:99px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:flowDash 1.7s linear infinite}
+@keyframes flowDash{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+@media(max-width:480px){.flow-node .node-ic{width:40px;height:40px}.flow-node span{font-size:9.5px}}
+
+/* work / education */
+.role-badge{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;padding:4px 11px;
+  border-radius:999px;margin-left:10px;vertical-align:2px;color:#04121a;background:linear-gradient(135deg,var(--cyan),var(--lime))}
+.edu-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+@media(max-width:860px){.edu-grid{grid-template-columns:1fr}}
+.edu-card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:28px;transition:.3s;position:relative;overflow:hidden}
+.edu-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.edu-card .edu-when{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--cyan)}
+.edu-card h3{margin:10px 0 6px;font-size:20px;letter-spacing:-.02em}
+.edu-card .school{font-weight:700;font-size:15.5px}
+.edu-card p{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+.edu-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px}
+.edu-icon svg{width:26px;height:26px}
+
+/* dashboard console */
+.console{border:1px solid var(--line);border-radius:22px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);padding:18px;transform-style:preserve-3d;will-change:transform;position:relative}
+.console::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,var(--cyan),transparent 35%,transparent 65%,var(--violet));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7}
+.console-head{display:flex;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tdot{width:11px;height:11px;border-radius:50%}
+.console-title{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);margin-left:6px}
+.clock{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--cyan)}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--chip)}
+.kpi .num{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.kpi .lbl{font-size:11px;color:var(--muted);margin-top:6px;font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.kpi .delta{font-size:11.5px;font-weight:700;color:var(--lime);font-family:"JetBrains Mono",monospace}
+.chart-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--chip)}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.chart-head h3{margin:0;font-size:13.5px}
+.sample{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--amber);border:1px solid currentColor;padding:2px 8px;border-radius:999px;white-space:nowrap}
+#lineChart{width:100%;height:150px;display:block}
+.term{margin-top:12px;background:var(--term);border-radius:14px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.75;color:var(--term-ink);min-height:104px;overflow:hidden}
+.term .ok{color:#a3e635}.term .dim{color:#7d93b8}.term .warn{color:#fbbf24}
+.float-chip{position:absolute;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:9px 14px;border-radius:12px;
+  background:var(--panel-solid);border:1px solid var(--line);box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite;z-index:2}
+.fc1{top:-18px;right:26px;color:var(--violet)}
+.fc2{bottom:-16px;left:22px;color:var(--cyan);animation-delay:-2.5s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+@media(max-width:560px){.fc1{right:8px}.fc2{left:8px}.kpi .num{font-size:21px}.console-title{display:none}.clock{white-space:nowrap}}
+
+/* marquee */
+.marquee{margin:34px -20px 8px;overflow:hidden;border-block:1px solid var(--line);padding:14px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:14px;width:max-content;animation:scrollX 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+.mchip{font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:600;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);white-space:nowrap}
+.mchip i{font-style:normal;color:var(--cyan);margin-right:8px}
+
+/* sections */
+section{padding:64px 0 8px}
+.sec-head{max-width:720px;margin-bottom:30px}
+.sec-tag{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--cyan);letter-spacing:.08em}
+h2{font-size:clamp(30px,4.6vw,44px);letter-spacing:-.03em;margin:10px 0 10px;line-height:1.1}
+.sec-head p{color:var(--muted);line-height:1.65;margin:0;font-size:16px}
+.reveal{transform:translateY(16px);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{transform:none}
+
+/* projects */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.filter-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;transition:.25s}
+.filter-btn:hover{color:var(--ink);transform:translateY(-2px)}
+.filter-btn.active{color:#04121a;background:linear-gradient(135deg,var(--cyan),var(--lime));border-color:transparent}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:820px){.proj-grid{grid-template-columns:1fr}}
+.proj{border:1px solid var(--line);border-radius:20px;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:22px;transition:transform .35s,box-shadow .35s,opacity .35s;position:relative;overflow:hidden;text-align:left;width:100%;color:var(--ink)}
+.proj:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.proj.hide{display:none}
+.proj.wide{grid-column:1/-1}
+.proj-top{display:flex;align-items:flex-start;gap:14px}
+.proj-icon{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center}
+.proj-icon svg{width:25px;height:25px}
+.proj h3{margin:2px 0 4px;font-size:19px;letter-spacing:-.02em}
+.proj .cat{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.proj p{color:var(--muted);line-height:1.62;font-size:14.5px;margin:14px 0 16px}
+.viz{border:1px solid var(--line);border-radius:14px;background:var(--chip);padding:16px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end}
+.viz-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:88px}
+.bar{flex:1;border-radius:6px 6px 2px 2px;height:var(--h);position:relative;transform-origin:bottom;animation:barGrow 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes barGrow{from{transform:scaleY(.08)}to{transform:scaleY(1)}}
+.bar:hover{filter:brightness(1.25)}
+.donut-wrap{display:flex;align-items:center;gap:20px}
+.donut{width:96px;height:96px;flex:none;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:13}
+.donut .track{stroke:var(--line)}
+.donut .val{stroke:var(--violet);stroke-linecap:round;stroke-dasharray:251;stroke-dashoffset:var(--off);animation:donutDraw 1.4s ease both}
+@keyframes donutDraw{from{stroke-dashoffset:251}}
+.legend{font-size:13px;color:var(--muted);line-height:2}
+.legend b{color:var(--ink)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.wave{display:flex;align-items:center;gap:3px;height:64px}
+.wave span{flex:1;background:linear-gradient(180deg,var(--pink),var(--violet));border-radius:3px;height:20%;animation:waveAnim 1.4s ease-in-out infinite}
+@keyframes waveAnim{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.conf-row{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);margin-top:8px}
+.conf-track{flex:1;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.conf-fill{height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--amber));animation:fillGrow 1.2s ease both}
+@keyframes fillGrow{from{width:0}}
+.yolo-scene{position:relative;height:150px;border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(34,211,238,.14),transparent 55%),linear-gradient(0deg,rgba(163,230,53,.12),transparent 45%)}
+.yolo-scene::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--cyan);box-shadow:0 0 18px var(--cyan);animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:6%}50%{top:92%}}
+.bbox{position:absolute;border:2px solid var(--lime);border-radius:6px;animation:boxPulse 2.4s ease-in-out infinite}
+.bbox b{position:absolute;top:-21px;left:-2px;font-family:"JetBrains Mono",monospace;font-size:10.5px;background:var(--lime);color:#14240a;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.bbox.alt{border-color:var(--amber);animation-delay:-1.2s}
+.bbox.alt b{background:var(--amber);color:#2a1a02}
+@keyframes boxPulse{0%,100%{opacity:.65}50%{opacity:1}}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.open-hint{margin-top:16px;font-size:13px;font-weight:700;color:var(--cyan);display:inline-flex;gap:7px;align-items:center}
+.open-hint svg{width:15px;height:15px;transition:transform .25s}
+.proj:hover .open-hint svg{transform:translateX(4px)}
+
+/* skills bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:920px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.bento{grid-template-columns:1fr}}
+.skill-card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:22px;transition:.3s}
+.skill-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.skill-card .sc-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px}
+.skill-card .sc-icon svg{width:23px;height:23px}
+.skill-card h3{margin:0 0 6px;font-size:16.5px}
+.skill-card p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.skill-chips{display:flex;flex-wrap:wrap;gap:7px}
+.skill-chips span{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);transition:.25s}
+.skill-chips span:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:920px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr}}
+.svc{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:24px;display:flex;flex-direction:column;transition:.3s;position:relative}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.svc.featured{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),var(--shadow)}
+.svc .badge{position:absolute;top:-12px;right:18px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
+  background:linear-gradient(135deg,var(--cyan),var(--lime));color:#04121a;padding:5px 12px;border-radius:999px}
+.svc h3{margin:0 0 8px;font-size:17px}
+.svc p{margin:0;color:var(--muted);font-size:14px;line-height:1.62;flex:1}
+.price{margin-top:18px;display:flex;align-items:baseline;gap:8px}
+.price .from{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.price .amt{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.svc a{margin-top:16px;text-decoration:none;font-weight:700;font-size:14px;color:var(--cyan);display:inline-flex;gap:7px;align-items:center;padding:8px 0}
+.svc a:hover{gap:11px}
+.svc a{transition:gap .25s}
+.hourly{margin-top:16px;border:1px dashed var(--line);border-radius:16px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;background:var(--panel)}
+.hourly b{font-size:20px}
+.hourly span{color:var(--muted);font-size:14px}
+
+/* timeline + about */
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:26px}
+.panel h3{margin:0 0 20px;font-size:18px}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--violet),var(--pink))}
+.t-item{position:relative;padding-bottom:26px}
+.t-item:last-child{padding-bottom:2px}
+.t-item::before{content:"";position:absolute;left:-26px;top:5px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px var(--glow)}
+.t-item:nth-child(2)::before{border-color:var(--violet)}
+.t-item:nth-child(3)::before{border-color:var(--pink)}
+.t-when{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--cyan)}
+.t-item h4{margin:5px 0 5px;font-size:16px}
+.t-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.62}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.fact:last-child{border-bottom:none}
+.fact span{color:var(--muted)}
+.fact b{text-align:right}
+.lang-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 16px}
+.lang-fill{height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));animation:fillGrow 1.3s ease both}
+
+/* CTA */
+.cta{margin-top:70px;border-radius:26px;padding:clamp(30px,6vw,56px);text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0a2a3d,#1c1145 55%,#3d0f2e);color:#eef4ff;border:1px solid rgba(148,184,255,.25)}
+.cta::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(148,184,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(148,184,255,.09) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 50%,#000,transparent 75%)}
+.cta>*{position:relative}
+.cta h2{color:#fff;margin-top:0}
+.cta p{color:#b9c9e4;max-width:56ch;margin:0 auto 28px;line-height:1.65}
+.cta .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+footer{margin-top:44px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;color:var(--muted);font-size:13px;font-family:"JetBrains Mono",monospace}
+footer a{color:var(--cyan);text-decoration:none;padding:6px 0;display:inline-block}
+
+/* modal */
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--panel-solid);color:var(--ink);
+  max-width:min(620px,calc(100vw - 32px));width:100%;padding:0;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(3,7,18,.66);backdrop-filter:blur(6px)}
+.modal-body{padding:30px}
+.modal-body h3{margin:0 40px 6px 0;font-size:24px;letter-spacing:-.02em}
+.modal-body .cat{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--cyan);text-transform:uppercase;letter-spacing:.07em}
+.modal-body p{color:var(--muted);line-height:1.68;font-size:15px}
+.modal-body ul{color:var(--muted);line-height:1.9;font-size:14.5px;padding-left:20px}
+.modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+  background:var(--chip);color:var(--ink);font-size:17px;display:grid;place-items:center}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.97)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .bar{height:var(--h)} .conf-fill{width:var(--w)} .lang-fill{width:var(--w)}
+  .donut .val{stroke-dashoffset:var(--off)}
+}
+</style>
+<meta name="author" content="Sriram Raja">
+<meta property="og:title" content="Sriram Raja — Python, ML, n8n Automation & Data Dashboards">
+<meta property="og:description" content="Portfolio of Sriram Raja, Chennai-based Python developer and AI automation engineer: machine learning, n8n automation, web development and data dashboards.">
+<meta property="og:type" content="profile">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sriram Raja","jobTitle":"Python Developer & AI Automation Engineer","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Sai University"},"knowsAbout":["Python","Machine Learning","n8n Automation","Web Development","Power BI","SQL"],"sameAs":["https://www.upwork.com/freelancers/~01af053810962b4ee0","https://www.truelancer.com/freelancer/sriramraja"]}</script>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+<nav aria-label="Main">
+  <a class="logo" href="#top"><span class="logo-badge">SR</span>Sriram Raja</a>
+  <div class="nav-links">
+    <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#work">Work</a><a href="#education">Education</a>
+  </div>
+  <a class="nav-cta" href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Hire me</a>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <div class="doodles" role="img" aria-label="Three cute hand-drawn doodle dolls waving and saying hi">
+      <span class="doodle-star" style="left:-16px;top:6px" aria-hidden="true">✦</span>
+      <span class="doodle-star" style="right:-10px;top:34px;color:var(--cyan)" aria-hidden="true">✦</span>
+      <!-- doll 1 : cyan, cap -->
+      <div class="doll-wrap" aria-hidden="true">
+        <span class="bubble">Hi!</span>
+        <svg class="doll" viewBox="0 0 120 148">
+          <path class="fill-soft" style="fill:rgba(34,211,238,.16);stroke:var(--cyan)" d="M34 112c-2-20 2-34 10-40 8-5 24-5 32 0 8 6 12 20 10 40-14 4-38 4-52 0Z"/>
+          <path class="outline" style="stroke:var(--cyan)" d="M40 114l-3 18M80 114l3 18M30 134h15M76 134h15"/>
+          <path class="outline" style="stroke:var(--cyan)" d="M36 84c-9 2-15 8-17 16"/>
+          <g class="wave-arm"><path class="outline" style="stroke:var(--cyan)" d="M84 82c10-4 16-13 17-25"/><path class="outline" style="stroke:var(--cyan)" d="M101 57l-4-9M102 57l3-10M103 58l8-7"/></g>
+          <path class="fill-soft" style="fill:var(--panel-solid);stroke:var(--ink)" d="M60 14c17 0 29 12 29 28 0 17-13 29-29 29S31 59 31 42c0-16 12-28 29-28Z"/>
+          <path class="fill-soft" style="fill:var(--cyan);stroke:var(--ink)" d="M33 36c2-15 14-24 27-24s25 9 27 24c-17-6-37-6-54 0Z"/>
+          <path class="outline" style="stroke:var(--ink)" d="M84 33c8-2 14 0 17 4-6 3-13 3-18 1"/>
+          <circle class="eye" cx="49" cy="47" r="3.2"/><circle class="eye" cx="71" cy="47" r="3.2"/>
+          <path class="outline" style="stroke:var(--ink);stroke-width:2.8" d="M51 58c5 5 13 5 18 0"/>
+          <ellipse class="cheek" cx="41" cy="57" rx="5.5" ry="3.6"/><ellipse class="cheek" cx="79" cy="57" rx="5.5" ry="3.6"/>
+          <path class="outline" style="stroke:var(--violet);stroke-width:2.6" d="M50 94l6 6 12-13"/>
+        </svg>
+      </div>
+      <!-- doll 2 : pink, bow -->
+      <div class="doll-wrap" aria-hidden="true">
+        <span class="bubble">Hello!</span>
+        <svg class="doll" viewBox="0 0 120 148">
+          <path class="fill-soft" style="fill:rgba(244,114,182,.16);stroke:var(--pink)" d="M34 112c-2-20 2-34 10-40 8-5 24-5 32 0 8 6 12 20 10 40-14 4-38 4-52 0Z"/>
+          <path class="outline" style="stroke:var(--pink)" d="M40 114l-3 18M80 114l3 18M30 134h15M76 134h15"/>
+          <path class="outline" style="stroke:var(--pink)" d="M36 84c-9 2-15 8-17 16"/>
+          <g class="wave-arm"><path class="outline" style="stroke:var(--pink)" d="M84 82c10-4 16-13 17-25"/><path class="outline" style="stroke:var(--pink)" d="M101 57l-4-9M102 57l3-10M103 58l8-7"/></g>
+          <path class="fill-soft" style="fill:var(--panel-solid);stroke:var(--ink)" d="M60 14c17 0 29 12 29 28 0 17-13 29-29 29S31 59 31 42c0-16 12-28 29-28Z"/>
+          <path class="fill-soft" style="fill:var(--pink);stroke:var(--ink)" d="M60 16c-8-9-22-10-26-2-3 7 6 14 26 8Zm0 0c8-9 22-10 26-2 3 7-6 14-26 8Z"/>
+          <circle cx="60" cy="18" r="5" style="fill:var(--amber);stroke:var(--ink);stroke-width:2.6"/>
+          <path class="outline" style="stroke:var(--ink)" d="M44 45c2-3 6-3 8 0M68 45c2-3 6-3 8 0"/>
+          <circle class="eye" cx="48" cy="50" r="3.2"/><circle class="eye" cx="72" cy="50" r="3.2"/>
+          <path class="fill-soft" style="fill:var(--pink);stroke:var(--ink);stroke-width:2.6" d="M52 59c4 6 12 6 16 0-5 2-11 2-16 0Z"/>
+          <ellipse class="cheek" cx="41" cy="58" rx="5.5" ry="3.6"/><ellipse class="cheek" cx="79" cy="58" rx="5.5" ry="3.6"/>
+          <path style="fill:var(--amber);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round" d="M60 88l3.4 7 7.6 1-5.5 5.3 1.3 7.6L60 105l-6.8 3.9 1.3-7.6L49 96l7.6-1Z"/>
+        </svg>
+      </div>
+      <!-- doll 3 : amber, glasses -->
+      <div class="doll-wrap" aria-hidden="true">
+        <span class="bubble">Vanakkam!</span>
+        <svg class="doll" viewBox="0 0 120 148">
+          <path class="fill-soft" style="fill:rgba(251,191,36,.18);stroke:var(--amber)" d="M34 112c-2-20 2-34 10-40 8-5 24-5 32 0 8 6 12 20 10 40-14 4-38 4-52 0Z"/>
+          <path class="outline" style="stroke:var(--amber)" d="M40 114l-3 18M80 114l3 18M30 134h15M76 134h15"/>
+          <path class="outline" style="stroke:var(--amber)" d="M36 84c-9 2-15 8-17 16"/>
+          <g class="wave-arm"><path class="outline" style="stroke:var(--amber)" d="M84 82c10-4 16-13 17-25"/><path class="outline" style="stroke:var(--amber)" d="M101 57l-4-9M102 57l3-10M103 58l8-7"/></g>
+          <path class="fill-soft" style="fill:var(--panel-solid);stroke:var(--ink)" d="M60 14c17 0 29 12 29 28 0 17-13 29-29 29S31 59 31 42c0-16 12-28 29-28Z"/>
+          <path class="outline" style="stroke:var(--ink)" d="M48 17c-2-7 3-12 8-10M62 14c1-7 8-10 12-6"/>
+          <circle cx="48" cy="46" r="10" style="fill:none;stroke:var(--violet);stroke-width:3"/>
+          <circle cx="72" cy="46" r="10" style="fill:none;stroke:var(--violet);stroke-width:3"/>
+          <path class="outline" style="stroke:var(--violet);stroke-width:2.8" d="M58 44h4M38 43l-6-3M82 43l6-3"/>
+          <circle class="eye" cx="48" cy="47" r="3"/><circle class="eye" cx="72" cy="47" r="3"/>
+          <path class="outline" style="stroke:var(--ink);stroke-width:2.8" d="M51 60c5 5 13 5 18 0"/>
+          <ellipse class="cheek" cx="40" cy="58" rx="5" ry="3.4"/><ellipse class="cheek" cx="80" cy="58" rx="5" ry="3.4"/>
+          <path class="outline" style="stroke:var(--cyan);stroke-width:2.6" d="M48 90l-7 8 7 8M72 90l7 8-7 8"/>
+        </svg>
+      </div>
+    </div>
+    <span class="status"><span class="dot"></span>AI Automation Engineer @ Luxecurio · Chennai, India · Available for freelance</span>
+    <h1>Hi, I'm <span class="grad">Sriram Raja</span></h1>
+    <div class="role-line"><span id="typed">AI Automation Engineer</span><span class="caret" aria-hidden="true"></span></div>
+    <p class="lede">I collect data and build <strong>n8n automations</strong> as an AI Automation Engineer at
+      <strong>Luxecurio Private Limited</strong>, and I build <strong>machine-learning models, websites and data
+      dashboards</strong> for clients — turning raw data and repetitive work into things that run themselves
+      and insights you can actually read.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Hire on Upwork
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#projects">Explore projects</a>
+    </div>
+    <div class="hero-meta">
+      <span>Rate <b>$12/hr on Upwork</b></span>
+      <span>Languages <b>English · Tamil</b></span>
+      <span>Start <b>Immediately</b></span>
+    </div>
+  </div>
+
+  <div class="console" id="console" aria-label="Animated sample analytics dashboard">
+    <span class="float-chip fc1">n8n · automation</span>
+    <span class="float-chip fc2">ML · TensorFlow</span>
+    <div class="console-head">
+      <span class="tdot" style="background:#f87171"></span><span class="tdot" style="background:#fbbf24"></span><span class="tdot" style="background:#a3e635"></span>
+      <span class="console-title">sriram@portfolio: ~/dashboard</span>
+      <span class="clock" id="istClock">--:--:-- IST</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="num"><span data-count="7">0</span></div><div class="lbl">Projects built</div><div class="delta">SQL → n8n → YOLO</div></div>
+      <div class="kpi"><div class="num"><span data-count="13">0</span></div><div class="lbl">Tools &amp; tech</div><div class="delta">Python-first</div></div>
+      <div class="kpi"><div class="num">$<span data-count="12">0</span><span style="font-size:14px;color:var(--muted)">/hr</span></div><div class="lbl">Upwork rate</div><div class="delta">Fixed-price too</div></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-head"><h3>Revenue trend — retail sales project</h3><span class="sample">Sample data</span></div>
+      <canvas id="lineChart" aria-label="Animated line chart of sample monthly revenue"></canvas>
+    </div>
+    <div class="term" id="term" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<section id="projects">
+  <div class="sec-head reveal">
+    <span class="sec-tag">// 01 · PROJECTS</span>
+    <h2>Automations, dashboards &amp; machines that see</h2>
+    <p>Seven projects spanning n8n automation, SQL analytics, business intelligence and edge AI. Tap any card for
+       the full story. Charts use sample data to show the kind of view each project produces.</p>
+  </div>
+  <div class="filters reveal" role="group" aria-label="Filter projects">
+    <button class="filter-btn active" data-filter="all">All 7 projects</button>
+    <button class="filter-btn" data-filter="automation">Automation</button>
+    <button class="filter-btn" data-filter="data">Data &amp; BI</button>
+    <button class="filter-btn" data-filter="ml">ML &amp; Vision</button>
+  </div>
+
+  <div class="proj-grid" id="projGrid">
+    <!-- n8n email automation -->
+    <button class="proj reveal" data-cat="automation" data-project="email">
+      <div class="proj-top">
+        <span class="proj-icon" style="background:rgba(163,230,53,.14);color:var(--lime)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <div><div class="cat">n8n · Email Automation</div><h3>Email Automation with n8n</h3></div>
+      </div>
+      <p>Automated email workflows built with n8n — messages triggered, personalised and sent on their own, so follow-ups never depend on someone remembering to hit send.</p>
+      <div class="viz">
+        <div class="viz-label"><span>Workflow</span><span class="sample">Illustration</span></div>
+        <div class="flow" aria-hidden="true">
+          <div class="flow-node" style="color:var(--cyan)"><span class="node-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span><span>trigger</span></div>
+          <div class="flow-link"></div>
+          <div class="flow-node" style="color:var(--violet)"><span class="node-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M7.2 10.8l9.4-3.6M7.2 13.2l9.4 3.6"/></svg></span><span>n8n workflow</span></div>
+          <div class="flow-link"></div>
+          <div class="flow-node" style="color:var(--lime)"><span class="node-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span>email sent</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">n8n</span><span class="tag">Email workflows</span><span class="tag">Triggers</span></div>
+      <span class="open-hint">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+
+    <!-- Luxecurio automation -->
+    <button class="proj reveal" data-cat="automation" data-project="luxecurio">
+      <div class="proj-top">
+        <span class="proj-icon" style="background:rgba(34,211,238,.14);color:var(--cyan)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="3"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <div><div class="cat">AI Automation · Luxecurio</div><h3>Data Collection &amp; Automation at Luxecurio</h3></div>
+      </div>
+      <p>My current work as an AI Automation Engineer at Luxecurio Private Limited: collecting data and building n8n automations that move and process it without manual effort.</p>
+      <div class="viz">
+        <div class="viz-label"><span>Pipeline</span><span class="sample">Illustration</span></div>
+        <div class="flow" aria-hidden="true">
+          <div class="flow-node" style="color:var(--amber)"><span class="node-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span>collect data</span></div>
+          <div class="flow-link"></div>
+          <div class="flow-node" style="color:var(--cyan)"><span class="node-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M7.2 10.8l9.4-3.6M7.2 13.2l9.4 3.6"/></svg></span><span>n8n automation</span></div>
+          <div class="flow-link"></div>
+          <div class="flow-node" style="color:var(--pink)"><span class="node-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span>ready to use</span></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">n8n</span><span class="tag">Data collection</span><span class="tag">AI automation</span></div>
+      <span class="open-hint">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+
+    <!-- Retail -->
+    <button class="proj reveal" data-cat="data" data-project="retail">
+      <div class="proj-top">
+        <span class="proj-icon" style="background:rgba(34,211,238,.14);color:var(--cyan)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+        <div><div class="cat">SQL · PostgreSQL</div><h3>Retail Sales Analysis</h3></div>
+      </div>
+      <p>Transactional retail data queried in PostgreSQL to surface revenue patterns and product performance — which categories earn, and when.</p>
+      <div class="viz">
+        <div class="viz-label"><span>Monthly revenue</span><span class="sample">Sample data</span></div>
+        <div class="bars">
+          <div class="bar" style="--h:38%;background:linear-gradient(180deg,var(--cyan),transparent)"></div>
+          <div class="bar" style="--h:52%;background:linear-gradient(180deg,var(--cyan),transparent)"></div>
+          <div class="bar" style="--h:44%;background:linear-gradient(180deg,var(--cyan),transparent)"></div>
+          <div class="bar" style="--h:66%;background:linear-gradient(180deg,var(--cyan),transparent)"></div>
+          <div class="bar" style="--h:58%;background:linear-gradient(180deg,var(--cyan),transparent)"></div>
+          <div class="bar" style="--h:80%;background:linear-gradient(180deg,var(--violet),transparent)"></div>
+          <div class="bar" style="--h:72%;background:linear-gradient(180deg,var(--violet),transparent)"></div>
+          <div class="bar" style="--h:96%;background:linear-gradient(180deg,var(--lime),transparent)"></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">Revenue insights</span></div>
+      <span class="open-hint">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+
+    <!-- Power BI -->
+    <button class="proj reveal" data-cat="data" data-project="powerbi">
+      <div class="proj-top">
+        <span class="proj-icon" style="background:rgba(167,139,250,.15);color:var(--violet)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+        <div><div class="cat">Power BI · HR Analytics</div><h3>Employee KPI Dashboard</h3></div>
+      </div>
+      <p>A Power BI dashboard tracking headcount, attrition and department KPIs — the numbers an HR team checks every Monday morning.</p>
+      <div class="viz">
+        <div class="viz-label"><span>Workforce mix</span><span class="sample">Sample data</span></div>
+        <div class="donut-wrap">
+          <svg class="donut" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="track" cx="50" cy="50" r="40"></circle>
+            <circle class="val" cx="50" cy="50" r="40" style="--off:70"></circle>
+          </svg>
+          <div class="legend">
+            <div><i style="background:var(--violet)"></i>Headcount by dept</div>
+            <div><i style="background:var(--cyan)"></i>Attrition trend</div>
+            <div><i style="background:var(--lime)"></i>Department KPIs</div>
+          </div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">KPI design</span><span class="tag">Attrition</span></div>
+      <span class="open-hint">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+
+    <!-- Tableau -->
+    <button class="proj reveal" data-cat="data" data-project="tableau">
+      <div class="proj-top">
+        <span class="proj-icon" style="background:rgba(251,191,36,.15);color:var(--amber)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 21h4M8 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <div><div class="cat">Tableau · Data Viz</div><h3>Amazon TV Shows Dashboard</h3></div>
+      </div>
+      <p>Exploring a streaming catalogue in Tableau — how shows distribute across genres, years and ratings, and what viewers rate highest.</p>
+      <div class="viz">
+        <div class="viz-label"><span>Ratings distribution</span><span class="sample">Sample data</span></div>
+        <div class="bars">
+          <div class="bar" style="--h:18%;background:linear-gradient(180deg,var(--amber),transparent)"></div>
+          <div class="bar" style="--h:30%;background:linear-gradient(180deg,var(--amber),transparent)"></div>
+          <div class="bar" style="--h:48%;background:linear-gradient(180deg,var(--amber),transparent)"></div>
+          <div class="bar" style="--h:74%;background:linear-gradient(180deg,var(--amber),transparent)"></div>
+          <div class="bar" style="--h:92%;background:linear-gradient(180deg,var(--pink),transparent)"></div>
+          <div class="bar" style="--h:64%;background:linear-gradient(180deg,var(--amber),transparent)"></div>
+          <div class="bar" style="--h:36%;background:linear-gradient(180deg,var(--amber),transparent)"></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">Tableau</span><span class="tag">Catalogue analysis</span><span class="tag">Ratings</span></div>
+      <span class="open-hint">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+
+    <!-- TinyML -->
+    <button class="proj reveal" data-cat="ml" data-project="tinyml">
+      <div class="proj-top">
+        <span class="proj-icon" style="background:rgba(244,114,182,.14);color:var(--pink)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg></span>
+        <div><div class="cat">TinyML · Edge AI</div><h3>Keyword-Spotting Model</h3></div>
+      </div>
+      <p>A TinyML model that listens for a spoken keyword on tiny hardware — machine learning squeezed onto a microcontroller.</p>
+      <div class="viz">
+        <div class="viz-label"><span>Audio waveform → detection</span><span class="sample">Illustration</span></div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="conf-row"><span>keyword</span><div class="conf-track"><div class="conf-fill" style="--w:92%"></div></div><span>match</span></div>
+        <div class="conf-row"><span>background</span><div class="conf-track"><div class="conf-fill" style="--w:14%"></div></div><span>low</span></div>
+      </div>
+      <div class="tags"><span class="tag">TinyML</span><span class="tag">TensorFlow</span><span class="tag">Edge inference</span></div>
+      <span class="open-hint">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+
+    <!-- YOLO -->
+    <button class="proj wide reveal" data-cat="ml" data-project="yolo">
+      <div class="proj-top">
+        <span class="proj-icon" style="background:rgba(163,230,53,.14);color:var(--lime)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <div><div class="cat">Computer Vision · YOLO</div><h3>YOLO Object Detection</h3></div>
+      </div>
+      <p>A computer-vision project using YOLO to detect and locate objects in images in real time — drawing labelled bounding boxes around everything the model sees.</p>
+      <div class="viz">
+        <div class="viz-label"><span>Detection view</span><span class="sample">Illustration</span></div>
+        <div class="yolo-scene" aria-hidden="true">
+          <div class="bbox" style="left:8%;top:34%;width:26%;height:52%"><b>person</b></div>
+          <div class="bbox alt" style="left:46%;top:48%;width:34%;height:38%"><b>vehicle</b></div>
+          <div class="bbox" style="left:72%;top:18%;width:18%;height:30%"><b>sign</b></div>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">YOLO</span><span class="tag">Computer vision</span><span class="tag">Python</span></div>
+      <span class="open-hint">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </button>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head reveal">
+    <span class="sec-tag">// 02 · SKILLS</span>
+    <h2>One toolkit, four superpowers</h2>
+    <p>From cleaning a messy spreadsheet to training a model that runs on a chip — the stack behind the projects above.</p>
+  </div>
+  <div class="bento">
+    <div class="skill-card reveal">
+      <span class="sc-icon" style="background:rgba(34,211,238,.14);color:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span>
+      <h3>Programming &amp; Data</h3><p>The core: writing code and querying data with confidence.</p>
+      <div class="skill-chips"><span>Python</span><span>SQL</span><span>PostgreSQL</span><span>Oracle</span><span>Linux</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="sc-icon" style="background:rgba(167,139,250,.15);color:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="8" r="2.6"/><circle cx="9" cy="18" r="2.6"/><path d="M8.3 7.2l7 .5M7 8.4l1.2 7M16.4 10.3l-5 5.4"/></svg></span>
+      <h3>Machine Learning</h3><p>Models for prediction, vision and tiny devices.</p>
+      <div class="skill-chips"><span>scikit-learn</span><span>TensorFlow</span><span>YOLO</span><span>TinyML</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="sc-icon" style="background:rgba(251,191,36,.15);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+      <h3>BI &amp; Visualisation</h3><p>Dashboards people open every day, not once.</p>
+      <div class="skill-chips"><span>Power BI</span><span>Tableau</span><span>Excel</span><span>Matplotlib</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="sc-icon" style="background:rgba(163,230,53,.14);color:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M7.2 10.8l9.4-3.6M7.2 13.2l9.4 3.6"/></svg></span>
+      <h3>Automation &amp; Web</h3><p>Workflows that run themselves; sites that sell.</p>
+      <div class="skill-chips"><span>n8n</span><span>Web development</span><span>Git / GitHub</span><span>Jupyter</span><span>VS Code</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="sec-head reveal">
+    <span class="sec-tag">// 03 · SERVICES</span>
+    <h2>Hire me for a fixed price</h2>
+    <p>Clear scope, clear starting price, no surprises. Every project starts with a quick chat about what you need.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc featured reveal"><span class="badge">Automation</span>
+      <h3>n8n Automation Workflow</h3>
+      <p>Connect your apps and automate repetitive tasks — leads, emails, sheets, notifications — with a reliable n8n workflow.</p>
+      <div class="price"><span class="from">From</span><span class="amt">$50</span></div>
+      <a href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Start on Upwork →</a>
+    </div>
+    <div class="svc reveal">
+      <h3>Excel / Power BI Dashboard</h3>
+      <p>Your sales, expenses or team data turned into a clean dashboard: totals, top performers and trends at a glance.</p>
+      <div class="price"><span class="from">From</span><span class="amt">$50</span></div>
+      <a href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Start on Upwork →</a>
+    </div>
+    <div class="svc reveal">
+      <h3>Python Automation Script</h3>
+      <p>Scraping, file wrangling, report generation, API glue — a Python script that does the boring part for you.</p>
+      <div class="price"><span class="from">From</span><span class="amt">$40</span></div>
+      <a href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Start on Upwork →</a>
+    </div>
+    <div class="svc reveal">
+      <h3>Machine Learning Model</h3>
+      <p>A trained ML model for classification, prediction or computer vision, built with scikit-learn or TensorFlow.</p>
+      <div class="price"><span class="from">From</span><span class="amt">$60</span></div>
+      <a href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Start on Upwork →</a>
+    </div>
+    <div class="svc reveal">
+      <h3>Responsive Business Website</h3>
+      <p>A fast, mobile-friendly website for your business or portfolio that looks sharp on every screen size.</p>
+      <div class="price"><span class="from">From</span><span class="amt">$80</span></div>
+      <a href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Start on Upwork →</a>
+    </div>
+    <div class="svc reveal">
+      <h3>SQL &amp; Data Analysis</h3>
+      <p>Questions answered from your database: revenue, customers, products — with queries and findings explained clearly.</p>
+      <div class="price"><span class="from">Hourly</span><span class="amt">$12<span style="font-size:16px;color:var(--muted)">/hr</span></span></div>
+      <a href="https://www.truelancer.com/freelancer/sriramraja" target="_blank" rel="noopener">Start on Truelancer →</a>
+    </div>
+  </div>
+  <div class="hourly reveal">
+    <b>$12/hr</b><span>hourly on Upwork · available immediately · flexible hours including US time-zone overlap</span>
+  </div>
+</section>
+
+<section id="work">
+  <div class="sec-head reveal">
+    <span class="sec-tag">// 04 · WORK EXPERIENCE</span>
+    <h2>Where I've worked</h2>
+    <p>From data analysis to product development to AI automation — each role added a new way of turning
+       data and repetitive work into something useful.</p>
+  </div>
+  <div class="two-col">
+    <div class="panel reveal">
+      <h3>Roles</h3>
+      <div class="timeline">
+        <div class="t-item">
+          <span class="t-when">PRESENT</span><span class="role-badge">Current role</span>
+          <h4>AI Automation Engineer · Luxecurio Private Limited</h4>
+          <p>Collecting data and building automation using n8n — workflows that gather, move and process
+             information on their own, including automated email workflows.</p>
+          <div class="tags"><span class="tag">n8n</span><span class="tag">Data collection</span><span class="tag">Email automation</span></div>
+        </div>
+        <div class="t-item">
+          <span class="t-when">INTERNSHIP</span>
+          <h4>Product Development Intern · Madras Fintech Private Limited</h4>
+          <p>Worked as a product development intern in fintech, contributing to building and improving
+             product features as part of the development team.</p>
+          <div class="tags"><span class="tag">Product development</span><span class="tag">Fintech</span></div>
+        </div>
+        <div class="t-item">
+          <span class="t-when">JUN – AUG 2023</span>
+          <h4>Data Analyst Intern · Yoshops</h4>
+          <p>Cleaned and prepared data, built Matplotlib visualisations and an Excel expense dashboard —
+             my first taste of turning raw numbers into decisions.</p>
+          <div class="tags"><span class="tag">Data cleaning</span><span class="tag">Matplotlib</span><span class="tag">Excel</span></div>
+        </div>
+        <div class="t-item">
+          <span class="t-when">FREELANCE</span>
+          <h4>Python, ML &amp; Automation Developer · Upwork &amp; Truelancer</h4>
+          <p>Building ML models, n8n automations, websites and dashboards for clients — available to start
+             immediately, with flexible hours including US time-zone overlap.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Machine learning</span><span class="tag">Web development</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <h3>Quick facts</h3>
+      <div class="fact"><span>Current role</span><b>AI Automation Engineer, Luxecurio</b></div>
+      <div class="fact"><span>Based in</span><b>Chennai, India</b></div>
+      <div class="fact"><span>Headline</span><b>Python · ML · n8n · Web · Dashboards</b></div>
+      <div class="fact"><span>Availability</span><b>Immediate, flexible hours</b></div>
+      <div class="fact"><span>Hourly rate</span><b>$12/hr (Upwork)</b></div>
+      <div style="margin-top:18px">
+        <div class="fact" style="border:none;padding-bottom:0"><span>English</span><b>Advanced</b></div>
+        <div class="lang-bar"><div class="lang-fill" style="--w:90%"></div></div>
+        <div class="fact" style="border:none;padding-bottom:0"><span>Tamil</span><b>Native</b></div>
+        <div class="lang-bar" style="margin-bottom:4px"><div class="lang-fill" style="--w:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-head reveal">
+    <span class="sec-tag">// 05 · EDUCATION</span>
+    <h2>Where I studied</h2>
+    <p>The academic foundation behind the projects — computing, data science and the projects that came with it.</p>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <span class="edu-icon" style="background:rgba(34,211,238,.14);color:var(--cyan)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+      <span class="edu-when">2026</span>
+      <h3>BTech — Computing &amp; Data Science</h3>
+      <div class="school">Sai University</div>
+      <p>Graduated with projects across SQL analytics, Power BI and Tableau dashboards, TinyML keyword
+         spotting and YOLO computer vision — the work you can explore in the projects section above.</p>
+      <div class="tags"><span class="tag">Computing</span><span class="tag">Data Science</span><span class="tag">Machine Learning</span></div>
+    </div>
+    <div class="edu-card reveal">
+      <span class="edu-icon" style="background:rgba(244,114,182,.14);color:var(--pink)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+      <span class="edu-when">SCHOOLING</span>
+      <h3>Higher Secondary Education</h3>
+      <div class="school">Sankara Matric Higher Secondary School, Peralam</div>
+      <p>Completed my schooling at Sankara Matric Higher Secondary School in Peralam, before moving on to
+         study Computing &amp; Data Science at Sai University.</p>
+      <div class="tags"><span class="tag">Peralam</span><span class="tag">Higher Secondary</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta reveal">
+  <h2>Have data, a repetitive task,<br>or an idea to build?</h2>
+  <p>Send me a message with what you're trying to do. I'll reply with a clear plan, a fixed price where possible,
+     and a timeline — no obligation.</p>
+  <div class="hero-ctas" style="justify-content:center">
+    <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Message me on Upwork</a>
+    <a class="btn btn-ghost" href="https://www.truelancer.com/freelancer/sriramraja" target="_blank" rel="noopener">Find me on Truelancer</a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Sriram Raja · Chennai, India</span>
+  <span><a href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Upwork</a> ·
+        <a href="https://www.truelancer.com/freelancer/sriramraja" target="_blank" rel="noopener">Truelancer</a></span>
+  <span>Charts show sample data for illustration</span>
+</footer>
+</div>
+
+<dialog id="projModal" aria-labelledby="modalTitle">
+  <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+  <div class="modal-body">
+    <div class="cat" id="modalCat"></div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <ul id="modalPoints"></ul>
+    <div class="tags" id="modalTags"></div>
+    <p style="margin-top:20px"><a class="btn btn-primary" style="padding:13px 22px" href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Want something like this? Hire me</a></p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- background particle network ---------- */
+var bg = document.getElementById("bgCanvas"), bctx = bg.getContext("2d");
+var W,H,pts=[],mouse={x:-9999,y:-9999};
+function sizeBg(){
+  W = bg.width = window.innerWidth; H = bg.height = window.innerHeight;
+  var n = Math.min(85, Math.floor(W*H/22000));
+  pts = [];
+  for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6});
+}
+sizeBg(); window.addEventListener("resize",sizeBg);
+window.addEventListener("pointermove",function(e){mouse.x=e.clientX;mouse.y=e.clientY;});
+var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+function drawBg(){
+  bctx.clearRect(0,0,W,H);
+  var col = dark ? "34,211,238" : "8,145,178";
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i];
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+    var dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<130&&d>0){p.x+=dx/d*.7;p.y+=dy/d*.7;}
+    bctx.beginPath(); bctx.arc(p.x,p.y,p.r,0,6.283);
+    bctx.fillStyle="rgba("+col+",.55)"; bctx.fill();
+    for(var j=i+1;j<pts.length;j++){
+      var q=pts[j], ddx=p.x-q.x, ddy=p.y-q.y, dd=ddx*ddx+ddy*ddy;
+      if(dd<15000){
+        bctx.beginPath(); bctx.moveTo(p.x,p.y); bctx.lineTo(q.x,q.y);
+        bctx.strokeStyle="rgba("+col+","+(0.16*(1-dd/15000))+")"; bctx.lineWidth=1; bctx.stroke();
+      }
+    }
+  }
+  if(!reduced) requestAnimationFrame(drawBg);
+}
+drawBg();
+
+/* ---------- typing roles ---------- */
+var roles=["AI Automation Engineer","Python Developer","Machine Learning Engineer","n8n Automation Builder","Web Developer","Data Dashboard Designer"];
+var typed=document.getElementById("typed"), ri=0, ci=roles[0].length, deleting=false;
+function typeLoop(){
+  var word=roles[ri];
+  if(deleting){ ci--; if(ci===0){deleting=false; ri=(ri+1)%roles.length;} }
+  else { ci++; if(ci===roles[ri].length){ deleting=true; typed.textContent=roles[ri]; setTimeout(typeLoop,1900); return; } }
+  typed.textContent=roles[ri].slice(0,ci);
+  setTimeout(typeLoop, deleting?38:72);
+}
+if(!reduced) setTimeout(typeLoop,1900);
+
+/* ---------- IST clock ---------- */
+var clock=document.getElementById("istClock");
+function tick(){
+  try{ clock.textContent=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour12:false})+" IST"; }
+  catch(e){ clock.textContent=new Date().toLocaleTimeString()+" IST"; }
+}
+tick(); setInterval(tick,1000);
+
+/* ---------- counters ---------- */
+document.querySelectorAll("[data-count]").forEach(function(el){
+  var target=+el.getAttribute("data-count"), start=null;
+  function step(t){
+    if(!start)start=t;
+    var p=Math.min((t-start)/1400,1);
+    el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1&&!reduced)requestAnimationFrame(step); else el.textContent=target;
+  }
+  requestAnimationFrame(step);
+});
+
+/* ---------- animated line chart (sample data) ---------- */
+var lc=document.getElementById("lineChart"), lctx=lc.getContext("2d");
+var data=[22,30,27,38,35,47,44,56,52,64,71,82];
+var prog=reduced?1:0;
+function drawLine(){
+  var dpr=window.devicePixelRatio||1, w=lc.clientWidth, h=lc.clientHeight;
+  if(lc.width!==w*dpr){lc.width=w*dpr;lc.height=h*dpr;}
+  lctx.setTransform(dpr,0,0,dpr,0,0); lctx.clearRect(0,0,w,h);
+  var pad=10, max=95;
+  var X=function(i){return pad+i*(w-pad*2)/(data.length-1);};
+  var Y=function(v){return h-14-(v/max)*(h-34);};
+  lctx.strokeStyle=dark?"rgba(148,184,255,.14)":"rgba(11,21,38,.1)"; lctx.lineWidth=1;
+  for(var g=0;g<4;g++){var gy=14+g*(h-28)/3;lctx.beginPath();lctx.moveTo(pad,gy);lctx.lineTo(w-pad,gy);lctx.stroke();}
+  var upto=Math.max(2,Math.floor(data.length*prog));
+  var grad=lctx.createLinearGradient(0,0,w,0);
+  grad.addColorStop(0,dark?"#22d3ee":"#0891b2"); grad.addColorStop(.6,dark?"#a78bfa":"#7c3aed"); grad.addColorStop(1,dark?"#a3e635":"#65a30d");
+  lctx.beginPath();
+  for(var i=0;i<upto;i++){ i===0?lctx.moveTo(X(i),Y(data[i])):lctx.lineTo(X(i),Y(data[i])); }
+  lctx.strokeStyle=grad; lctx.lineWidth=3; lctx.lineJoin="round"; lctx.lineCap="round";
+  lctx.shadowColor=dark?"rgba(34,211,238,.7)":"rgba(8,145,178,.4)"; lctx.shadowBlur=12; lctx.stroke();
+  lctx.shadowBlur=0;
+  lctx.lineTo(X(upto-1),h-8); lctx.lineTo(X(0),h-8); lctx.closePath();
+  var fill=lctx.createLinearGradient(0,0,0,h);
+  fill.addColorStop(0,dark?"rgba(34,211,238,.28)":"rgba(8,145,178,.22)"); fill.addColorStop(1,"rgba(34,211,238,0)");
+  lctx.fillStyle=fill; lctx.fill();
+  var lx=X(upto-1), ly=Y(data[upto-1]);
+  lctx.beginPath(); lctx.arc(lx,ly,5,0,6.283); lctx.fillStyle=dark?"#a3e635":"#65a30d"; lctx.fill();
+  lctx.beginPath(); lctx.arc(lx,ly,10+Math.sin(Date.now()/300)*3,0,6.283);
+  lctx.strokeStyle=dark?"rgba(163,230,53,.5)":"rgba(101,163,13,.5)"; lctx.lineWidth=2; lctx.stroke();
+}
+function animLine(){
+  if(prog<1) prog=Math.min(1,prog+.012);
+  drawLine();
+  if(!reduced) requestAnimationFrame(animLine);
+}
+animLine(); window.addEventListener("resize",drawLine);
+
+/* ---------- terminal typing ---------- */
+var lines=[
+  '<span class="dim">$</span> python build_dashboard.py --source sales.csv',
+  '<span class="ok">✓</span> data cleaned · 12,480 rows <span class="dim">(sample)</span>',
+  '<span class="ok">✓</span> KPIs computed · charts rendered',
+  '<span class="dim">$</span> n8n workflow: new lead → sheet → email',
+  '<span class="ok">✓</span> automation live · <span class="warn">0 manual steps</span>'
+];
+var term=document.getElementById("term"), li=0;
+function termLoop(){
+  term.innerHTML=lines.slice(0,li+1).join("<br>");
+  li++;
+  if(li>lines.length){ li=0; setTimeout(termLoop,2600); return; }
+  setTimeout(termLoop, reduced?0:850);
+}
+termLoop();
+
+/* ---------- console tilt ---------- */
+var cons=document.getElementById("console");
+if(window.matchMedia("(pointer:fine)").matches && !reduced){
+  cons.addEventListener("pointermove",function(e){
+    var r=cons.getBoundingClientRect();
+    var rx=((e.clientY-r.top)/r.height-.5)*-5, ry=((e.clientX-r.left)/r.width-.5)*7;
+    cons.style.transform="perspective(1100px) rotateX("+rx+"deg) rotateY("+ry+"deg)";
+  });
+  cons.addEventListener("pointerleave",function(){cons.style.transform="";});
+}
+
+/* ---------- marquee ---------- */
+var skills=["Python","SQL / PostgreSQL","Power BI","Tableau","TensorFlow","scikit-learn","n8n Automation","Excel","Matplotlib","YOLO","TinyML","Git / GitHub","Jupyter","Linux","Web Development"];
+var track=document.getElementById("marqueeTrack"), html="";
+for(var r2=0;r2<2;r2++) skills.forEach(function(s){ html+='<span class="mchip"><i>◆</i>'+s+"</span>"; });
+track.innerHTML=html;
+
+/* ---------- waveform bars ---------- */
+var wave=document.getElementById("wave"), whtml="";
+for(var wi=0;wi<42;wi++){
+  var hh=22+Math.round(68*Math.abs(Math.sin(wi*.55))*Math.random()+18*Math.random());
+  whtml+='<span style="height:'+Math.min(hh,100)+'%;animation-delay:-'+(wi*0.07).toFixed(2)+'s"></span>';
+}
+wave.innerHTML=whtml;
+
+/* ---------- reveal on scroll ---------- */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} });
+},{threshold:.05,rootMargin:"0px 0px 120px 0px"});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+/* ---------- project filter ---------- */
+var btns=document.querySelectorAll(".filter-btn"), cards=document.querySelectorAll(".proj");
+btns.forEach(function(btn){
+  btn.addEventListener("click",function(){
+    btns.forEach(function(b){b.classList.remove("active");});
+    btn.classList.add("active");
+    var f=btn.getAttribute("data-filter");
+    cards.forEach(function(card){
+      var show=f==="all"||card.getAttribute("data-cat")===f;
+      card.classList.toggle("hide",!show);
+      if(show){ card.classList.remove("in"); requestAnimationFrame(function(){requestAnimationFrame(function(){card.classList.add("in");});}); }
+    });
+  });
+});
+
+/* ---------- project modal ---------- */
+var PROJECTS={
+  email:{cat:"n8n · Email Automation",title:"Email Automation with n8n",
+    desc:"Automated email workflows built with n8n. Instead of sending follow-ups and updates by hand, the workflow watches for a trigger, prepares the message and sends it automatically — consistently, every time.",
+    points:["Trigger-based email sending with n8n","Personalised messages without manual effort","Reliable, repeatable follow-up workflows"],
+    tags:["n8n","Email workflows","Triggers","Automation"]},
+  luxecurio:{cat:"AI Automation · Luxecurio Private Limited",title:"Data Collection & Automation at Luxecurio",
+    desc:"My current work as an AI Automation Engineer at Luxecurio Private Limited: collecting data and building automation using n8n, so information is gathered, moved and processed without repetitive manual work.",
+    points:["Data collection as part of the automation pipeline","n8n workflows that process data automatically","Less manual effort, more consistent results"],
+    tags:["n8n","Data collection","AI automation","Workflows"]},
+  retail:{cat:"SQL · PostgreSQL",title:"Retail Sales Analysis",
+    desc:"A deep-dive into transactional retail data using PostgreSQL. By structuring queries around revenue, products and time, the analysis turns thousands of raw transactions into clear answers about what sells and when.",
+    points:["Revenue trends broken down over time","Top-performing products and categories","SQL aggregation, joins and grouping on transactional data"],
+    tags:["PostgreSQL","SQL","Revenue insights","Product analysis"]},
+  powerbi:{cat:"Power BI · HR Analytics",title:"Employee KPI Dashboard",
+    desc:"A Power BI dashboard built for people analytics: headcount, attrition and department-level KPIs in one view, so trends are visible at a glance instead of buried in spreadsheets.",
+    points:["Headcount tracking by department","Attrition monitoring over time","Department KPI cards for quick scanning"],
+    tags:["Power BI","KPI design","Attrition","HR analytics"]},
+  tableau:{cat:"Tableau · Data Visualisation",title:"Amazon TV Shows Dashboard",
+    desc:"An interactive Tableau exploration of a streaming catalogue — how TV shows spread across genres and years, and how ratings distribute across the catalogue.",
+    points:["Catalogue composition by genre and year","Ratings distribution and top-rated titles","Interactive filtering for exploration"],
+    tags:["Tableau","Catalogue analysis","Ratings","Data viz"]},
+  tinyml:{cat:"TinyML · Edge AI",title:"Keyword-Spotting Model",
+    desc:"A TinyML model that recognises a spoken keyword directly on small, low-power hardware — no cloud round-trip. A hands-on exercise in shrinking machine learning to fit a microcontroller.",
+    points:["Audio keyword detection on-device","Model optimisation for tiny hardware","Real-time inference at the edge"],
+    tags:["TinyML","TensorFlow","Edge inference","Audio ML"]},
+  yolo:{cat:"Computer Vision · YOLO",title:"YOLO Object Detection",
+    desc:"A computer-vision project using YOLO (You Only Look Once) to detect and locate objects in images in real time, drawing labelled bounding boxes around each detection.",
+    points:["Real-time object detection with YOLO","Labelled bounding boxes with confidence","Python-based vision pipeline"],
+    tags:["YOLO","Computer vision","Python","Object detection"]}
+};
+var modal=document.getElementById("projModal");
+cards.forEach(function(card){
+  card.addEventListener("click",function(){
+    var p=PROJECTS[card.getAttribute("data-project")]; if(!p)return;
+    document.getElementById("modalCat").textContent=p.cat;
+    document.getElementById("modalTitle").textContent=p.title;
+    document.getElementById("modalDesc").textContent=p.desc;
+    document.getElementById("modalPoints").innerHTML=p.points.map(function(x){return "<li>"+x+"</li>";}).join("");
+    document.getElementById("modalTags").innerHTML=p.tags.map(function(x){return '<span class="tag">'+x+"</span>";}).join("");
+    if(typeof modal.showModal==="function") modal.showModal(); else modal.setAttribute("open","");
+  });
+});
+document.getElementById("modalClose").addEventListener("click",function(){ modal.close(); });
+modal.addEventListener("click",function(e){ if(e.target===modal) modal.close(); });
+})();
+</script>
+</body>
+</html>
