@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f12">
 <link rel="icon" href="data:,">
 <title>Sriram Raja — AI Automation Engineer at Luxecurio</title>
 <meta name="description" content="Portfolio of Sriram Raja, AI Automation Engineer at Luxecurio. Projects in Python, machine learning, n8n automation, web development and data dashboards.">
@@ -25,7 +27,7 @@
   }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -360,8 +362,8 @@ footer{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;a
   left:-999px;top:-999px;mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){#cursorGlow{mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,90,31,.2),transparent 65%)}}
 @media (pointer:coarse){#cursorGlow{display:none}}
-#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:120;
-  background:linear-gradient(90deg,var(--accent),#ff8a00,#ec4899);border-radius:0 99px 99px 0}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:var(--ink);opacity:.55;border-radius:0 99px 99px 0}
 .stats{display:flex;flex-wrap:wrap;gap:18px 54px;margin-top:48px;padding-top:30px;border-top:1.5px solid var(--ink)}
 .stat .num{font-size:clamp(34px,4.6vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1}
 .stat .num i{font-style:normal;color:var(--accent)}
@@ -716,7 +718,6 @@ footer{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;a
     </div>
     <p class="sec-note">Clear scope, clear starting price. Every project starts with a quick chat about what you need.</p>
   </div>
-  <div class="price-note reveal" role="note"><span class="pn-dot" aria-hidden="true"></span><b>Prices are starting points, not fixed</b><span>— final quote depends on your project. Open to discussion.</span></div>
   <div class="svc-grid">
     <div class="svc featured reveal"><span class="badge">Automation</span>
       <h3>n8n Automation Workflow</h3>
