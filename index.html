@@ -35,28 +35,72 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1220px;margin:0 auto;padding:0 24px}
 @media(max-width:560px){.wrap{padding:0 18px}}
 
-/* ---------- intro: waving hand, then fade in ---------- */
-#intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  text-align:center;padding:34px 24px 8px;overflow:hidden;max-height:520px;
-  animation:introFold .85s cubic-bezier(.6,0,.2,1) 1.7s forwards}
-#intro .hand{font-size:clamp(72px,14vw,110px);line-height:1;display:inline-block;
-  transform-origin:70% 85%;animation:wave 1.15s ease-in-out 2}
-@keyframes wave{0%,100%{transform:rotate(0deg)}20%{transform:rotate(18deg)}40%{transform:rotate(-10deg)}
-  60%{transform:rotate(16deg)}80%{transform:rotate(-6deg)}}
-#intro h2{font-size:clamp(44px,9vw,76px);font-weight:900;letter-spacing:-.04em;margin:10px 0 0;
-  animation:introUp .7s cubic-bezier(.2,.8,.2,1) .15s both}
-#intro h2 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
-#intro p{margin:0;color:var(--muted);font-size:16px;animation:introUp .7s cubic-bezier(.2,.8,.2,1) .35s both}
-#intro .skip{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;
+/* ---------- loading screen: doll + project symbols, then reveal ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;overflow:hidden;
+  animation:loaderFailsafe .6s ease 5.4s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4%);
+  transition:opacity .65s ease,transform .65s cubic-bezier(.6,0,.2,1),visibility .65s}
+.loader-stage{position:relative;width:min(430px,92vw);height:330px}
+.loader-doll{position:absolute;left:50%;bottom:6px;width:190px;margin-left:-150px;
+  animation:dollWalkIn 1.15s cubic-bezier(.2,.8,.3,1) both}
+@keyframes dollWalkIn{from{transform:translateX(-46vw)}to{transform:translateX(0)}}
+.loader-symbols{position:absolute;right:2%;top:8px;width:150px;height:150px}
+.sym{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;
+  transform:scale(.55) rotate(-8deg) translateY(16px);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.9,.3,1.4)}
+.sym.active{opacity:1;transform:scale(1) rotate(0) translateY(0)}
+.sym svg{width:132px;height:132px;overflow:visible}
+.sym .scan{animation:scanY 1s ease-in-out infinite alternate}
+@keyframes scanY{from{transform:translateY(-26px)}to{transform:translateY(26px)}}
+.sym .pulse{transform-box:fill-box;transform-origin:center;animation:symPulse .8s ease-in-out infinite alternate}
+@keyframes symPulse{from{transform:scale(.82);opacity:.45}to{transform:scale(1.08);opacity:1}}
+.sym .bar{transform-box:fill-box;transform-origin:50% 100%;animation:barGrow .75s cubic-bezier(.2,.9,.3,1.3) infinite alternate}
+.sym .bar:nth-child(2){animation-delay:.14s}.sym .bar:nth-child(3){animation-delay:.28s}
+@keyframes barGrow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.sym .swing{transform-box:fill-box;transform-origin:15% 15%;animation:tagSwing .7s ease-in-out infinite alternate}
+@keyframes tagSwing{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+.sym .bob{animation:symBob .8s ease-in-out infinite alternate}
+@keyframes symBob{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+.loader-doll .speech{top:-34px;left:82px;z-index:2}
+.loader-hi{font-size:clamp(34px,7.5vw,56px);font-weight:900;letter-spacing:-.04em;margin:2px 0 0;
+  opacity:0;transform:translateY(18px) scale(.96);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.9,.3,1.3)}
+.loader-hi.show{opacity:1;transform:none}
+.loader-hi em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
+.loader-bar{width:min(320px,76vw);height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:20px}
+.loader-fill{height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),#ff8a00,#ec4899);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+#loader .skip{margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line);
-  border-radius:999px;padding:10px 20px;min-height:40px;animation:introUp .7s ease .5s both}
-#intro .skip:hover{color:var(--ink);border-color:var(--ink)}
-@keyframes introUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes introFold{to{max-height:0;padding-top:0;padding-bottom:0;opacity:0;visibility:hidden}}
-#intro.done{max-height:0!important;padding-top:0;padding-bottom:0;opacity:0;visibility:hidden;transition:all .55s cubic-bezier(.6,0,.2,1)}
+  border-radius:999px;padding:10px 20px;min-height:40px}
+#loader .skip:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ---------- the doll character (drawn SVG, alive) ---------- */
+.doll{display:block;overflow:visible}
+.doll .doll-body{animation:dollBob 1.15s ease-in-out infinite}
+@keyframes dollBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.doll .arm-wave{transform-box:view-box;transform-origin:141px 116px;animation:armWave .62s ease-in-out infinite alternate}
+@keyframes armWave{from{transform:rotate(-16deg)}to{transform:rotate(24deg)}}
+.doll .arm-left{transform-box:view-box;transform-origin:59px 116px;animation:armSway 1.15s ease-in-out infinite alternate}
+@keyframes armSway{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+.doll .leg-l{transform-box:view-box;transform-origin:86px 186px;animation:legSwing .58s ease-in-out infinite alternate}
+.doll .leg-r{transform-box:view-box;transform-origin:114px 186px;animation:legSwing .58s ease-in-out infinite alternate-reverse}
+@keyframes legSwing{from{transform:rotate(11deg)}to{transform:rotate(-11deg)}}
+.doll .eye{transform-box:fill-box;transform-origin:center;animation:dollBlink 3.4s ease-in-out infinite}
+@keyframes dollBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
+.doll .head{transform-box:view-box;transform-origin:100px 74px;animation:headTilt 2.3s ease-in-out infinite alternate}
+@keyframes headTilt{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.doll-shadow{animation:shadowPulse 1.15s ease-in-out infinite}
+@keyframes shadowPulse{0%,100%{transform:scaleX(1);opacity:.16}50%{transform:scaleX(.82);opacity:.1}}
+.speech{position:absolute;background:var(--ink);color:var(--bg);font-weight:800;font-size:19px;
+  padding:10px 18px;border-radius:18px;letter-spacing:-.01em;white-space:nowrap;
+  animation:speechPop .55s cubic-bezier(.2,.9,.3,1.5) .75s both}
+.speech::after{content:"";position:absolute;left:22px;bottom:-7px;width:16px;height:16px;
+  background:var(--ink);transform:rotate(45deg);border-radius:3px}
+@keyframes speechPop{from{opacity:0;transform:scale(.4) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
 
 .rise{animation:riseIn 1s cubic-bezier(.2,.8,.2,1) both}
-.rise-1{animation-delay:1.15s}.rise-2{animation-delay:1.3s}.rise-3{animation-delay:1.45s}.rise-4{animation-delay:1.6s}
+.rise-1{animation-delay:3.8s}.rise-2{animation-delay:3.95s}.rise-3{animation-delay:4.1s}.rise-4{animation-delay:4.25s}
 @keyframes riseIn{from{transform:translateY(38px);filter:blur(9px)}to{transform:none;filter:blur(0)}}
 
 /* ---------- nav ---------- */
@@ -71,12 +115,23 @@ nav{display:flex;align-items:center;gap:20px;padding:26px 0 10px}
 @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
 
 /* ---------- hero ---------- */
-.hero{padding:clamp(48px,9vw,104px) 0 clamp(40px,6vw,72px)}
-.hero .hi{display:flex;align-items:center;gap:14px;font-size:clamp(20px,3vw,27px);font-weight:600;letter-spacing:-.02em}
-.hero .hi .hand-sm{display:inline-block;font-size:1.35em;transform-origin:70% 85%;animation:wave 1.6s ease-in-out 2.4s 3}
-.hero .hi em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
-h1{font-size:clamp(58px,11.5vw,142px);line-height:.94;letter-spacing:-.045em;font-weight:900;margin:18px 0 0;text-wrap:balance}
-h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero{padding:clamp(36px,7vw,80px) 0 clamp(40px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.hero-doll-wrap{position:relative;width:230px;justify-self:center;padding-top:44px;cursor:pointer;
+  background:none;border:none;font-family:inherit}
+.hero-doll-wrap .doll{width:230px;height:auto}
+.hero-doll-wrap .speech{top:0;right:-6px}
+.hero-doll-wrap.jump .doll{animation:dollJump .65s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes dollJump{0%{transform:translateY(0)}38%{transform:translateY(-34px) rotate(-4deg)}
+  68%{transform:translateY(0) scale(1.04,.94)}100%{transform:translateY(0)}}
+@media(max-width:820px){.hero-doll-wrap{width:180px;padding-top:40px}.hero-doll-wrap .doll{width:180px}}
+h1{font-size:clamp(52px,9.5vw,116px);line-height:.98;letter-spacing:-.045em;font-weight:900;margin:0;text-wrap:balance}
+h1 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
+.hero-skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.hero-skills span{font-size:14.5px;font-weight:700;padding:10px 18px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);transition:.22s}
+.hero-skills span:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px) rotate(-1deg)}
 .hero-role{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .role-pill{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:var(--dark-ink);
   font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px}
@@ -227,9 +282,7 @@ h2.title em{font-family:"Newsreader",serif;font-style:italic;font-weight:500}
 /* ---------- contact / footer ---------- */
 .contact{margin:clamp(64px,9vw,110px) 0 0;background:var(--dark);color:var(--dark-ink);
   border-radius:30px;padding:clamp(44px,7vw,80px) clamp(26px,6vw,72px);text-align:center}
-.contact .hand-c{display:inline-block;font-size:52px;transform-origin:70% 85%}
-.contact:hover .hand-c{animation:wave 1.2s ease-in-out 2}
-.contact h2{font-size:clamp(36px,6vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1.04;margin:16px 0 0}
+.contact h2{font-size:clamp(36px,6vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1.04;margin:0}
 .contact h2 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
 .contact p{color:var(--dark-muted);line-height:1.7;max-width:54ch;margin:20px auto 34px;font-size:16px}
 .contact .hero-ctas{justify-content:center;margin-top:0}
@@ -261,10 +314,6 @@ footer a:hover{color:var(--accent);background:var(--surface)}
 .stat .num{font-size:clamp(34px,4.6vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1}
 .stat .num i{font-style:normal;color:var(--accent)}
 .stat .lbl{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
-h1 .outline{transition:.45s;background:linear-gradient(92deg,var(--accent),#ec4899,var(--accent));background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text}
-h1:hover .outline{color:transparent;-webkit-text-stroke:2.5px transparent;animation:gradShift 2.4s linear infinite}
-@keyframes gradShift{to{background-position:220% 0}}
 .proj{transform-style:preserve-3d;will-change:transform;position:relative}
 .proj.in{transition:transform .22s ease-out,box-shadow .35s,filter .6s ease}
 .proj::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;opacity:0;transition:opacity .35s;
@@ -289,10 +338,9 @@ h1:hover .outline{color:transparent;-webkit-text-stroke:2.5px transparent;animat
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
-  #intro{display:none}
-  .rise{animation:none;transform:none;filter:none}
+  #loader{display:none}
+  .rise{animation:none;opacity:1;transform:none;filter:none}
   .reveal{transform:none;filter:none}
-  #intro{display:none}
   .blob,#cursorGlow{display:none}
 }
 </style>
@@ -311,6 +359,88 @@ h1:hover .outline{color:transparent;-webkit-text-stroke:2.5px transparent;animat
 <div id="cursorGlow" aria-hidden="true"></div>
 
 
+<!-- Loading screen: the doll walks in waving, project symbols cycle, then the page reveals -->
+<div id="loader" role="status" aria-label="Loading Sriram Raja portfolio">
+  <div class="loader-stage">
+    <div class="loader-doll"><span class="speech">Hi!</span><svg class="doll" viewBox="0 0 200 250" role="img" aria-label="Animated character doll waving hello">
+  <ellipse class="doll-shadow" cx="100" cy="240" rx="54" ry="9" fill="#101216"/>
+  <g class="doll-body">
+    <g class="leg-l"><rect x="75" y="180" width="21" height="46" rx="10" fill="#26324d"/>
+      <ellipse cx="83" cy="230" rx="17" ry="8" fill="#101216"/><ellipse cx="83" cy="233" rx="17" ry="4" fill="#ffffff"/></g>
+    <g class="leg-r"><rect x="104" y="180" width="21" height="46" rx="10" fill="#2e3d5c"/>
+      <ellipse cx="117" cy="230" rx="17" ry="8" fill="#101216"/><ellipse cx="117" cy="233" rx="17" ry="4" fill="#ffffff"/></g>
+    <g class="arm-left">
+      <path d="M62 120 Q42 138 38 160" fill="none" stroke="#e04400" stroke-width="23" stroke-linecap="round"/>
+      <circle cx="37" cy="166" r="13" fill="#b97a4e"/>
+    </g>
+    <rect x="57" y="106" width="86" height="88" rx="27" fill="#ff4d00"/>
+    <path d="M84 108 Q100 122 116 108 L116 122 Q100 134 84 122 Z" fill="#d63e00"/>
+    <line x1="93" y1="124" x2="90" y2="142" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="107" y1="124" x2="110" y2="142" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="77" y="156" width="46" height="27" rx="11" fill="#e04400"/>
+    <circle cx="100" cy="141" r="7" fill="#ffffff" opacity=".9"/>
+    <g class="arm-wave">
+      <path d="M139 118 Q162 98 168 66" fill="none" stroke="#ff4d00" stroke-width="23" stroke-linecap="round"/>
+      <circle cx="170" cy="54" r="15" fill="#b97a4e"/>
+      <path d="M159 44 L152 30 M170 40 L170 24 M181 44 L188 31" stroke="#b97a4e" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g class="head">
+      <rect x="90" y="96" width="20" height="18" rx="7" fill="#a56a3f"/>
+      <circle cx="57" cy="71" r="9" fill="#b97a4e"/><circle cx="143" cy="71" r="9" fill="#b97a4e"/>
+      <circle cx="100" cy="67" r="43" fill="#c08452"/>
+      <path d="M56 70 Q51 20 100 20 Q149 20 144 70 Q136 42 114 47 Q94 33 75 47 Q61 54 56 70 Z" fill="#17130f"/>
+      <ellipse cx="73" cy="86" rx="8" ry="5" fill="#ff8a75" opacity=".65"/>
+      <ellipse cx="127" cy="86" rx="8" ry="5" fill="#ff8a75" opacity=".65"/>
+      <rect x="68" y="57" width="29" height="25" rx="10" fill="#ffffff" opacity=".14" stroke="#17130f" stroke-width="3.5"/>
+      <rect x="103" y="57" width="29" height="25" rx="10" fill="#ffffff" opacity=".14" stroke="#17130f" stroke-width="3.5"/>
+      <line x1="97" y1="66" x2="103" y2="66" stroke="#17130f" stroke-width="3.5" stroke-linecap="round"/>
+      <circle class="eye" cx="82" cy="70" r="5" fill="#17130f"/>
+      <circle class="eye" cx="118" cy="70" r="5" fill="#17130f"/>
+      <path d="M86 90 Q100 102 114 90" fill="none" stroke="#17130f" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg></div>
+    <div class="loader-symbols" aria-hidden="true"><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path d="M14 34 V16 Q14 14 16 14 H34 M86 14 H104 Q106 14 106 16 V34 M106 86 V104 Q106 106 104 106 H86 M34 106 H16 Q14 106 14 104 V86" fill="none" stroke="#ff4d00" stroke-width="6" stroke-linecap="round"/>
+<path d="M24 60 Q60 28 96 60 Q60 92 24 60Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="60" cy="60" r="13" fill="#ff4d00"/><circle cx="60" cy="60" r="5" fill="#fff"/>
+<line class="scan" x1="20" y1="60" x2="100" y2="60" stroke="#ec4899" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="bob">
+<rect x="12" y="22" width="66" height="46" rx="16" fill="#6366f1"/>
+<path d="M30 66 L26 86 L48 68Z" fill="#6366f1"/>
+<circle cx="30" cy="45" r="5" fill="#fff"/><circle cx="45" cy="45" r="5" fill="#fff"/><circle cx="60" cy="45" r="5" fill="#fff"/>
+<rect x="52" y="62" width="58" height="40" rx="15" fill="#ec4899"/>
+<path d="M92 100 L96 116 L76 102Z" fill="#ec4899"/>
+<path d="M64 76 H98 M64 88 H88" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="pulse" d="M88 42 Q100 60 88 78" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/>
+<path class="pulse" d="M32 42 Q20 60 32 78" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/>
+<rect x="46" y="14" width="28" height="52" rx="14" fill="#17130f"/>
+<path d="M52 30 H68 M52 42 H68 M52 54 H68" stroke="#ff8a00" stroke-width="4" stroke-linecap="round"/>
+<path d="M34 58 Q34 86 60 86 Q86 86 86 58" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+<line x1="60" y1="86" x2="60" y2="102" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+<line x1="42" y1="106" x2="78" y2="106" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path d="M26 34 H62 M62 34 V52 M62 88 H90" fill="none" stroke="#06b6d4" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+<circle class="pulse" cx="22" cy="34" r="9" fill="#06b6d4"/>
+<circle class="pulse" cx="94" cy="88" r="9" fill="#ff4d00"/>
+<rect x="30" y="50" width="62" height="44" rx="9" fill="#1d4ed8"/>
+<path d="M34 56 L61 78 L88 56" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
+<rect x="14" y="16" width="92" height="84" rx="12" fill="none" stroke="currentColor" stroke-width="5"/>
+<line x1="14" y1="34" x2="106" y2="34" stroke="currentColor" stroke-width="4"/>
+<circle cx="26" cy="25" r="4" fill="#f43f5e"/><circle cx="40" cy="25" r="4" fill="#f59e0b"/><circle cx="54" cy="25" r="4" fill="#22c55e"/>
+<g><rect class="bar" x="28" y="66" width="14" height="26" rx="4" fill="#7c3aed"/>
+<rect class="bar" x="52" y="54" width="14" height="38" rx="4" fill="#ec4899"/>
+<rect class="bar" x="76" y="44" width="14" height="48" rx="4" fill="#ff4d00"/></g></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path d="M18 58 L56 24 L94 58" fill="none" stroke="#166534" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="56" width="52" height="44" rx="5" fill="#22c55e"/>
+<rect x="48" y="74" width="17" height="26" rx="4" fill="#14532d"/>
+<rect x="36" y="64" width="12" height="12" rx="3" fill="#fef9c3"/>
+<g class="swing"><path d="M84 66 L106 78 L94 102 L72 90 Q68 76 84 66Z" fill="#f59e0b"/>
+<circle cx="84" cy="78" r="5" fill="#fff"/></g></svg></div></div>
+  </div>
+  <p class="loader-hi" id="loaderHi">Hi, I'm <em>Sriram Raja</em></p>
+  <div class="loader-bar" aria-hidden="true"><div class="loader-fill" id="loaderFill"></div></div>
+  <button class="skip" id="skipLoader" type="button">Skip intro</button>
+</div>
+
 <div class="wrap" id="page">
 
 <nav aria-label="Main">
@@ -324,21 +454,59 @@ h1:hover .outline{color:transparent;-webkit-text-stroke:2.5px transparent;animat
   </div>
 </nav>
 
-<!-- Intro: a wave and a hello, then the page fades in -->
-<div id="intro" role="status" aria-label="Welcome">
-  <span class="hand" aria-hidden="true">👋</span>
-  <h2>Hi, I'm <em>Sriram!</em></h2>
-  <p>Welcome to my portfolio</p>
-  <button class="skip" id="skipIntro" type="button">Skip intro</button>
-</div>
-
 <header class="hero" id="top">
-  <div class="hi rise rise-1"><span class="hand-sm" aria-hidden="true">👋</span><span>Hi, I'm <em>Sriram Raja</em></span></div>
-  <h1 class="rise rise-2">I build things<br>that <span class="outline">run</span> themselves.</h1>
-  <div class="hero-role rise rise-3">
-    <span class="role-pill"><span class="dot"></span>AI Automation Engineer @ Luxecurio</span>
-    <p class="hero-sub">Python, machine learning, n8n automation, web development and data dashboards —
-      take a look at the projects below.</p>
+  <div class="hero-grid">
+    <div>
+      <h1 class="rise rise-1">Hi, I'm<br>Sriram <em>Raja</em></h1>
+      <div class="hero-role rise rise-2">
+        <span class="role-pill"><span class="dot"></span>AI Automation Engineer at Luxecurio</span>
+      </div>
+      <div class="hero-skills rise rise-3" aria-label="Skill areas">
+        <span>Python</span><span>Machine Learning</span><span>n8n Automation</span>
+        <span>Web Development</span><span>Data Dashboards</span>
+      </div>
+    </div>
+    <button class="hero-doll-wrap rise rise-2" id="dollBtn" type="button" aria-label="The doll says hi, tap it">
+      <span class="speech" id="dollSpeech">Hi!</span>
+<svg class="doll" viewBox="0 0 200 250" role="img" aria-label="Animated character doll waving hello">
+  <ellipse class="doll-shadow" cx="100" cy="240" rx="54" ry="9" fill="#101216"/>
+  <g class="doll-body">
+    <g class="leg-l"><rect x="75" y="180" width="21" height="46" rx="10" fill="#26324d"/>
+      <ellipse cx="83" cy="230" rx="17" ry="8" fill="#101216"/><ellipse cx="83" cy="233" rx="17" ry="4" fill="#ffffff"/></g>
+    <g class="leg-r"><rect x="104" y="180" width="21" height="46" rx="10" fill="#2e3d5c"/>
+      <ellipse cx="117" cy="230" rx="17" ry="8" fill="#101216"/><ellipse cx="117" cy="233" rx="17" ry="4" fill="#ffffff"/></g>
+    <g class="arm-left">
+      <path d="M62 120 Q42 138 38 160" fill="none" stroke="#e04400" stroke-width="23" stroke-linecap="round"/>
+      <circle cx="37" cy="166" r="13" fill="#b97a4e"/>
+    </g>
+    <rect x="57" y="106" width="86" height="88" rx="27" fill="#ff4d00"/>
+    <path d="M84 108 Q100 122 116 108 L116 122 Q100 134 84 122 Z" fill="#d63e00"/>
+    <line x1="93" y1="124" x2="90" y2="142" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="107" y1="124" x2="110" y2="142" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="77" y="156" width="46" height="27" rx="11" fill="#e04400"/>
+    <circle cx="100" cy="141" r="7" fill="#ffffff" opacity=".9"/>
+    <g class="arm-wave">
+      <path d="M139 118 Q162 98 168 66" fill="none" stroke="#ff4d00" stroke-width="23" stroke-linecap="round"/>
+      <circle cx="170" cy="54" r="15" fill="#b97a4e"/>
+      <path d="M159 44 L152 30 M170 40 L170 24 M181 44 L188 31" stroke="#b97a4e" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g class="head">
+      <rect x="90" y="96" width="20" height="18" rx="7" fill="#a56a3f"/>
+      <circle cx="57" cy="71" r="9" fill="#b97a4e"/><circle cx="143" cy="71" r="9" fill="#b97a4e"/>
+      <circle cx="100" cy="67" r="43" fill="#c08452"/>
+      <path d="M56 70 Q51 20 100 20 Q149 20 144 70 Q136 42 114 47 Q94 33 75 47 Q61 54 56 70 Z" fill="#17130f"/>
+      <ellipse cx="73" cy="86" rx="8" ry="5" fill="#ff8a75" opacity=".65"/>
+      <ellipse cx="127" cy="86" rx="8" ry="5" fill="#ff8a75" opacity=".65"/>
+      <rect x="68" y="57" width="29" height="25" rx="10" fill="#ffffff" opacity=".14" stroke="#17130f" stroke-width="3.5"/>
+      <rect x="103" y="57" width="29" height="25" rx="10" fill="#ffffff" opacity=".14" stroke="#17130f" stroke-width="3.5"/>
+      <line x1="97" y1="66" x2="103" y2="66" stroke="#17130f" stroke-width="3.5" stroke-linecap="round"/>
+      <circle class="eye" cx="82" cy="70" r="5" fill="#17130f"/>
+      <circle class="eye" cx="118" cy="70" r="5" fill="#17130f"/>
+      <path d="M86 90 Q100 102 114 90" fill="none" stroke="#17130f" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
+    </button>
   </div>
   <div class="hero-ctas rise rise-4">
     <a class="btn btn-accent magnetic" href="#projects">See my projects
@@ -510,8 +678,7 @@ h1:hover .outline{color:transparent;-webkit-text-stroke:2.5px transparent;animat
     <div class="reveal">
       <p class="about-big">I'm Sriram Raja, an <em>AI Automation Engineer</em> at Luxecurio, based in Chennai.</p>
       <p class="about-small">I build the kinds of projects you saw above — Python tools, machine-learning
-        models, n8n automations, websites and data dashboards. If it's repetitive, I automate it; if it's
-        messy data, I turn it into something you can read at a glance.</p>
+        models, n8n automations, websites and data dashboards.</p>
     </div>
     <div class="facts reveal">
       <div class="fact"><span>Current role</span><b>AI Automation Engineer, Luxecurio</b></div>
@@ -638,7 +805,6 @@ h1:hover .outline{color:transparent;-webkit-text-stroke:2.5px transparent;animat
 
 <!-- ================= CONTACT ================= -->
 <div class="contact reveal">
-  <span class="hand-c" aria-hidden="true">👋</span>
   <h2>Have something<br>to <em>build or automate?</em></h2>
   <p>Send me a message with what you're trying to do. I'll reply with a clear plan, a fixed price where
      possible, and a timeline — no obligation.</p>
@@ -665,22 +831,55 @@ h1:hover .outline{color:transparent;-webkit-text-stroke:2.5px transparent;animat
 "use strict";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* intro: skippable, never blocks */
-var intro = document.getElementById("intro");
-var page = document.getElementById("page");
-function endIntro(){
-  if(!intro) return;
-  intro.classList.add("done");
-  document.querySelectorAll(".rise").forEach(function(el){el.style.animationDelay="0s";});
-  setTimeout(function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); }, 600);
+/* loading screen: doll + cycling project symbols, then reveal. Never blocks. */
+var loader = document.getElementById("loader");
+var syms = document.querySelectorAll(".loader-symbols .sym");
+var fill = document.getElementById("loaderFill");
+var loaderHi = document.getElementById("loaderHi");
+var loaderTimers = [], loaderDone = false;
+function endLoader(){
+  if(loaderDone || !loader) return;
+  loaderDone = true;
+  loaderTimers.forEach(clearTimeout);
+  loader.classList.add("done");
+  var delays = ["0s","0.12s","0.24s","0.36s"];
+  document.querySelectorAll(".rise").forEach(function(el,i){
+    el.style.animationDelay = delays[Math.min(i,3)];
+  });
+  runCounters();
+  setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); }, 750);
 }
-if(reduced){ endIntro(); }
+if(reduced || !loader){ endLoader(); }
 else{
-  document.getElementById("skipIntro").addEventListener("click", endIntro);
-  intro.addEventListener("click", endIntro);
-  setTimeout(endIntro, 2600);
+  document.getElementById("skipLoader").addEventListener("click", endLoader);
+  loader.addEventListener("click", function(e){ if(e.target === loader) endLoader(); });
+  syms.forEach(function(sym, i){
+    loaderTimers.push(setTimeout(function(){
+      syms.forEach(function(x){ x.classList.remove("active"); });
+      sym.classList.add("active");
+      fill.style.width = ((i+1)/syms.length*84) + "%";
+    }, i*470));
+  });
+  loaderTimers.push(setTimeout(function(){
+    syms.forEach(function(x){ x.classList.remove("active"); });
+    loaderHi.classList.add("show");
+    fill.style.width = "100%";
+  }, syms.length*470 + 120));
+  loaderTimers.push(setTimeout(endLoader, syms.length*470 + 1050));
 }
 
+/* the hero doll: tap it and it jumps and talks */
+var dollBtn = document.getElementById("dollBtn");
+var dollSpeech = document.getElementById("dollSpeech");
+var dollLines = ["Hi!", "Nice to meet you!", "Scroll down!", "See my projects!"];
+var dollLine = 0;
+if(dollBtn){
+  dollBtn.addEventListener("click", function(){
+    dollLine = (dollLine + 1) % dollLines.length;
+    dollSpeech.textContent = dollLines[dollLine];
+    dollBtn.classList.remove("jump"); void dollBtn.offsetWidth; dollBtn.classList.add("jump");
+  });
+}
 
 /* ---------- animated particle background ---------- */
 var bg = document.getElementById("bgCanvas"), bctx = bg.getContext("2d");
@@ -746,7 +945,7 @@ function runCounters(){
     requestAnimationFrame(step);
   });
 }
-setTimeout(runCounters, reduced ? 0 : 1500);
+setTimeout(runCounters, reduced ? 0 : 4600);
 
 /* ---------- 3D tilt + spotlight on cards, magnetic buttons ---------- */
 if(window.matchMedia("(pointer:fine)").matches && !reduced){
