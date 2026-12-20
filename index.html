@@ -128,6 +128,7 @@ h1 .wave{display:inline-block;transform-origin:70% 75%;animation:waveHand 2.6s e
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15.5px;
   padding:16px 28px;border-radius:999px;transition:.25s;border:1.5px solid transparent;min-height:52px}
 .btn svg{width:18px;height:18px;flex:none}
+.btn{max-width:100%;overflow-wrap:anywhere;text-align:center}
 .btn-accent{background:var(--accent);color:#fff}
 .btn-accent:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(255,77,0,.32)}
 .btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
@@ -334,7 +335,7 @@ footer a:hover{color:var(--accent);background:var(--surface)}
 <meta property="og:title" content="Sriram Raja — Python, ML, n8n Automation & Data Dashboards">
 <meta property="og:description" content="Portfolio of Sriram Raja, Chennai-based Python developer and AI automation engineer at Luxecurio: machine learning, n8n automation, web development and data dashboards.">
 <meta property="og:type" content="profile">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sriram Raja","jobTitle":"AI Automation Engineer","worksFor":{"@type":"Organization","name":"Luxecurio Private Limited"},"url":"https://sriram1150.github.io","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Sai University"},"knowsAbout":["Python","Machine Learning","n8n Automation","Web Development","Power BI","SQL"],"sameAs":["https://github.com/Sriram1150","https://www.upwork.com/freelancers/~01af053810962b4ee0","https://www.truelancer.com/freelancer/sriramraja","https://in.linkedin.com/in/sriram-raja-5aa542262"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sriram Raja","jobTitle":"AI Automation Engineer","worksFor":{"@type":"Organization","name":"Luxecurio Private Limited"},"email":"sriramraja1150@gmail.com","url":"https://sriram1150.github.io","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Sai University"},"knowsAbout":["Python","Machine Learning","n8n Automation","Web Development","Power BI","SQL"],"sameAs":["https://github.com/Sriram1150","https://www.upwork.com/freelancers/~01af053810962b4ee0","https://www.truelancer.com/freelancer/sriramraja","https://in.linkedin.com/in/sriram-raja-5aa542262"]}</script>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -397,6 +398,12 @@ footer a:hover{color:var(--accent);background:var(--surface)}
     <a class="btn btn-line magnetic" href="https://github.com/Sriram1150" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
       github.com/Sriram1150</a>
+    <a class="btn btn-line magnetic" href="https://in.linkedin.com/in/sriram-raja-5aa542262" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      LinkedIn</a>
+    <a class="btn btn-line magnetic" href="mailto:sriramraja1150@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+      sriramraja1150@gmail.com</a>
   </div>
 
   <div class="stats rise rise-4" aria-label="Highlights">
@@ -692,7 +699,13 @@ footer a:hover{color:var(--accent);background:var(--surface)}
   <p>Send me a message with what you're trying to do. I'll reply with a clear plan, a fixed price where
      possible, and a timeline — no obligation.</p>
   <div class="hero-ctas">
-    <a class="btn btn-accent" href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Message me on Upwork</a>
+    <a class="btn btn-accent" href="mailto:sriramraja1150@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+      sriramraja1150@gmail.com</a>
+    <a class="btn btn-line" href="https://in.linkedin.com/in/sriram-raja-5aa542262" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      Connect on LinkedIn</a>
+    <a class="btn btn-line" href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Message me on Upwork</a>
     <a class="btn btn-line" href="https://www.truelancer.com/freelancer/sriramraja" target="_blank" rel="noopener">Find me on Truelancer</a>
     <a class="btn btn-line" href="https://github.com/Sriram1150" target="_blank" rel="noopener">See my GitHub</a>
   </div>
@@ -701,6 +714,8 @@ footer a:hover{color:var(--accent);background:var(--surface)}
 <footer>
   <span>© 2026 Sriram Raja · Chennai, India</span>
   <span class="flinks">
+    <a href="mailto:sriramraja1150@gmail.com">sriramraja1150@gmail.com</a>
+    <a href="https://in.linkedin.com/in/sriram-raja-5aa542262" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/Sriram1150" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Upwork</a>
     <a href="https://www.truelancer.com/freelancer/sriramraja" target="_blank" rel="noopener">Truelancer</a>
