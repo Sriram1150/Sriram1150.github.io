@@ -118,6 +118,19 @@ h1 .wave{display:inline-block;transform-origin:70% 75%;animation:waveHand 2.6s e
 .hero-skills span{font-size:14.5px;font-weight:700;padding:10px 18px;border-radius:999px;
   background:var(--surface);border:1px solid var(--line);transition:.22s}
 .hero-skills span:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px) rotate(-1deg)}
+/* keyword lines — what I can do, keywords only */
+.keyword-lines{margin-top:38px;border-top:1.5px solid var(--ink)}
+.kw-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:16px 2px;
+  border-bottom:1px solid var(--line);animation:kwIn .8s cubic-bezier(.2,.8,.2,1) both}
+.kw-line:nth-child(1){animation-delay:4.18s}.kw-line:nth-child(2){animation-delay:4.34s}.kw-line:nth-child(3){animation-delay:4.5s}
+@keyframes kwIn{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.kw{font-size:clamp(21px,3.6vw,34px);font-weight:900;letter-spacing:-.035em;line-height:1.1;transition:.25s;white-space:nowrap}
+.kw:hover{color:var(--accent);transform:translateY(-3px)}
+.kw.outline{color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+.kw.outline:hover{color:var(--accent);-webkit-text-stroke-color:var(--accent)}
+.kw.serif{font-family:"Newsreader",serif;font-style:italic;font-weight:500;letter-spacing:-.02em}
+.kw-sep{color:var(--accent);font-size:clamp(16px,2.4vw,22px);font-weight:900}
+@media(max-width:560px){.kw{white-space:normal}.kw-line{gap:4px 12px;padding:13px 2px}}
 .hero-role{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .role-pill{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:var(--dark-ink);
   font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px}
@@ -277,9 +290,28 @@ h2.title em{font-family:"Newsreader",serif;font-style:italic;font-weight:500}
 .contact .btn-line:hover{background:var(--dark-ink);color:var(--dark)}
 footer{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;
   padding:36px 0 44px;color:var(--muted);font-size:13.5px}
-footer .flinks{display:flex;gap:6px;flex-wrap:wrap}
-footer a{text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;transition:.2s}
+footer .flinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;transition:.2s;
+  display:inline-flex;align-items:center;gap:8px}
 footer a:hover{color:var(--accent);background:var(--surface)}
+/* contact cards — clear brand icons, visible in light & dark */
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;text-align:left;margin-top:6px}
+.contact-card{display:flex;align-items:center;gap:15px;text-decoration:none;padding:18px 20px;border-radius:20px;
+  background:rgba(127,127,127,.14);border:1.5px solid rgba(127,127,127,.35);color:var(--dark-ink);transition:.25s;min-height:76px}
+.contact-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.contact-card .cc-icon{width:52px;height:52px;flex:none;border-radius:15px;display:grid;place-items:center;color:#fff;
+  font-weight:900;font-size:19px;letter-spacing:-.02em;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.contact-card .cc-icon svg{width:29px;height:29px;display:block}
+.cc-linkedin{background:#0a66c2}
+.cc-github{background:#111827;border:1.5px solid rgba(255,255,255,.55)}
+.cc-email{background:var(--accent)}
+.cc-upwork{background:#14a800}
+.cc-truelancer{background:#2563eb}
+.contact-card b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+.contact-card small{display:block;color:var(--dark-muted);font-size:13px;margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
+.ficon{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;color:#fff;
+  font-weight:900;font-size:12.5px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.ficon svg{width:17px;height:17px;display:block}
 
 
 /* ---------- wow layer: ambient bg, cursor, progress, tilt, shine ---------- */
@@ -327,6 +359,7 @@ footer a:hover{color:var(--accent);background:var(--surface)}
   html{scroll-behavior:auto}
   #loader{display:none}
   .rise{animation:none;opacity:1;transform:none;filter:none}
+  .kw-line{animation:none;opacity:1;transform:none}
   .reveal{transform:none;filter:none}
   .blob,#cursorGlow{display:none}
 }
@@ -386,24 +419,16 @@ footer a:hover{color:var(--accent);background:var(--surface)}
       <div class="hero-role rise rise-2">
         <span class="role-pill"><span class="dot"></span>AI Automation Engineer at Luxecurio</span>
       </div>
-      <div class="hero-skills rise rise-3" aria-label="Skill areas">
-        <span>Python</span><span>Machine Learning</span><span>n8n Automation</span>
-        <span>Web Development</span><span>Data Dashboards</span>
+      <div class="keyword-lines" aria-label="What I can do">
+        <div class="kw-line"><span class="kw">Python</span><span class="kw-sep" aria-hidden="true">•</span><span class="kw serif">Machine Learning</span><span class="kw-sep" aria-hidden="true">•</span><span class="kw outline">n8n Automation</span></div>
+        <div class="kw-line"><span class="kw outline">Web Development</span><span class="kw-sep" aria-hidden="true">•</span><span class="kw">Power BI</span><span class="kw-sep" aria-hidden="true">•</span><span class="kw serif">SQL</span></div>
+        <div class="kw-line"><span class="kw serif">Data Dashboards</span><span class="kw-sep" aria-hidden="true">•</span><span class="kw outline">APIs</span><span class="kw-sep" aria-hidden="true">•</span><span class="kw">AI Workflows</span></div>
       </div>
     </div>
   </div>
   <div class="hero-ctas rise rise-4">
     <a class="btn btn-accent magnetic" href="#projects">See my projects
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
-    <a class="btn btn-line magnetic" href="https://github.com/Sriram1150" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      github.com/Sriram1150</a>
-    <a class="btn btn-line magnetic" href="https://in.linkedin.com/in/sriram-raja-5aa542262" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-      LinkedIn</a>
-    <a class="btn btn-line magnetic" href="mailto:sriramraja1150@gmail.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
-      sriramraja1150@gmail.com</a>
   </div>
 
   <div class="stats rise rise-4" aria-label="Highlights">
@@ -698,27 +723,33 @@ footer a:hover{color:var(--accent);background:var(--surface)}
   <h2>Have something<br>to <em>build or automate?</em></h2>
   <p>Send me a message with what you're trying to do. I'll reply with a clear plan, a fixed price where
      possible, and a timeline — no obligation.</p>
-  <div class="hero-ctas">
-    <a class="btn btn-accent" href="mailto:sriramraja1150@gmail.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
-      sriramraja1150@gmail.com</a>
-    <a class="btn btn-line" href="https://in.linkedin.com/in/sriram-raja-5aa542262" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-      Connect on LinkedIn</a>
-    <a class="btn btn-line" href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Message me on Upwork</a>
-    <a class="btn btn-line" href="https://www.truelancer.com/freelancer/sriramraja" target="_blank" rel="noopener">Find me on Truelancer</a>
-    <a class="btn btn-line" href="https://github.com/Sriram1150" target="_blank" rel="noopener">See my GitHub</a>
+  <div class="contact-cards">
+    <a class="contact-card" href="https://in.linkedin.com/in/sriram-raja-5aa542262" target="_blank" rel="noopener">
+      <span class="cc-icon cc-linkedin"><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+      <span><b>LinkedIn</b><small>sriram-raja-5aa542262</small></span></a>
+    <a class="contact-card" href="https://github.com/Sriram1150" target="_blank" rel="noopener">
+      <span class="cc-icon cc-github"><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+      <span><b>GitHub</b><small>github.com/Sriram1150</small></span></a>
+    <a class="contact-card" href="mailto:sriramraja1150@gmail.com">
+      <span class="cc-icon cc-email"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></span>
+      <span><b>Email</b><small>sriramraja1150@gmail.com</small></span></a>
+    <a class="contact-card" href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">
+      <span class="cc-icon cc-upwork" aria-hidden="true">up</span>
+      <span><b>Upwork</b><small>Message me on Upwork</small></span></a>
+    <a class="contact-card" href="https://www.truelancer.com/freelancer/sriramraja" target="_blank" rel="noopener">
+      <span class="cc-icon cc-truelancer" aria-hidden="true">T</span>
+      <span><b>Truelancer</b><small>Find me on Truelancer</small></span></a>
   </div>
 </div>
 
 <footer>
   <span>© 2026 Sriram Raja · Chennai, India</span>
   <span class="flinks">
-    <a href="mailto:sriramraja1150@gmail.com">sriramraja1150@gmail.com</a>
-    <a href="https://in.linkedin.com/in/sriram-raja-5aa542262" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/Sriram1150" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener">Upwork</a>
-    <a href="https://www.truelancer.com/freelancer/sriramraja" target="_blank" rel="noopener">Truelancer</a>
+    <a href="https://in.linkedin.com/in/sriram-raja-5aa542262" target="_blank" rel="noopener"><span class="ficon cc-linkedin"><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>LinkedIn</a>
+    <a href="https://github.com/Sriram1150" target="_blank" rel="noopener"><span class="ficon cc-github"><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>GitHub</a>
+    <a href="mailto:sriramraja1150@gmail.com"><span class="ficon cc-email"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></span>sriramraja1150@gmail.com</a>
+    <a href="https://www.upwork.com/freelancers/~01af053810962b4ee0" target="_blank" rel="noopener"><span class="ficon cc-upwork" aria-hidden="true">up</span>Upwork</a>
+    <a href="https://www.truelancer.com/freelancer/sriramraja" target="_blank" rel="noopener"><span class="ficon cc-truelancer" aria-hidden="true">T</span>Truelancer</a>
   </span>
 </footer>
 
@@ -742,6 +773,10 @@ function endLoader(){
   rises.forEach(function(el,i){
     el.style.animationDelay = (i * 0.12) + "s";
     el.classList.add("rise");
+  });
+  document.querySelectorAll(".kw-line").forEach(function(el,i){
+    el.style.animation = "none"; void el.offsetWidth;
+    el.style.animation = ""; el.style.animationDelay = (0.25 + i * 0.16) + "s";
   });
   runCounters();
   setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); }, 600);
