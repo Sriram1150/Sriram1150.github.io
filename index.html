@@ -45,20 +45,20 @@ button{font-family:inherit;cursor:pointer}
   transition:opacity .6s ease,visibility .6s}
 .intro-stage{position:relative;width:min(920px,100%);min-height:190px;
   display:flex;align-items:center;justify-content:center}
-.intro-flow{display:flex;align-items:center;justify-content:center;
+.intro-flow{display:flex;align-items:center;justify-content:center;width:100%;
   animation:flowOut .55s ease 2.6s forwards}
-@keyframes flowOut{to{opacity:0;transform:translateY(-10px);filter:blur(4px)}}
-.node{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
-  border-radius:18px;padding:15px 22px 15px 15px;font-weight:700;font-size:16.5px;letter-spacing:-.02em;
-  white-space:nowrap;box-shadow:0 12px 32px rgba(16,18,22,.06);
+@keyframes flowOut{to{opacity:0;transform:translateX(28px);filter:blur(4px)}}
+.node{width:88px;height:88px;flex:none;display:grid;place-items:center;background:var(--surface);
+  border:1px solid var(--line);border-radius:26px;color:var(--accent);
+  box-shadow:0 12px 32px rgba(16,18,22,.06);
   animation:nodeIn .65s cubic-bezier(.22,.61,.36,1) both}
-.node .ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;
-  background:rgba(255,77,0,.1);color:var(--accent);
-  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600}
-.node.n1{animation-delay:.1s}.node.n2{animation-delay:.65s}
-.node.n3{animation-delay:1.25s}.node.n4{animation-delay:1.85s}
-@keyframes nodeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.link{width:54px;height:2px;flex:none;border-radius:99px;background:var(--line);overflow:hidden}
+.node svg{width:46px;height:46px;display:block}
+.node.n1{animation-delay:.1s;color:#ff4d00;background:rgba(255,77,0,.07)}
+.node.n2{animation-delay:.65s;color:#7c3aed;background:rgba(124,58,237,.07)}
+.node.n3{animation-delay:1.25s;color:#ea4b71;background:rgba(234,75,113,.07)}
+.node.n4{animation-delay:1.85s;color:#0f766e;background:rgba(15,118,110,.07)}
+@keyframes nodeIn{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:none}}
+.link{width:64px;height:2px;flex:0 1 64px;min-width:22px;border-radius:99px;background:var(--line);overflow:hidden}
 .link i{display:block;width:100%;height:100%;border-radius:99px;background:var(--accent);
   transform-origin:left;animation:linkFill .5s cubic-bezier(.22,.61,.36,1) both}
 .link.c1 i{animation-delay:.45s}.link.c2 i{animation-delay:1.05s}.link.c3 i{animation-delay:1.65s}
@@ -66,7 +66,7 @@ button{font-family:inherit;cursor:pointer}
 .intro-hello{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:14px;opacity:0;pointer-events:none;
   animation:helloIn .7s cubic-bezier(.22,.61,.36,1) 2.85s both}
-@keyframes helloIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes helloIn{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 .intro-hi{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
 .intro-hi em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
 .intro-hi .wave{display:inline-block;transform-origin:70% 75%;
@@ -77,12 +77,16 @@ button{font-family:inherit;cursor:pointer}
   color:var(--muted);opacity:0;animation:skipIn .6s ease 1s forwards}
 @keyframes skipIn{to{opacity:.75}}
 @media(max-width:760px){
-  .intro-stage{min-height:430px}
-  .intro-flow{flex-direction:column}
-  .node{width:min(290px,84vw)}
-  .link{width:2px;height:30px}
-  .link i{transform-origin:top;animation-name:linkFillY}
-  @keyframes linkFillY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .intro-stage{min-height:220px}
+  .intro-flow{flex-direction:row}
+  .node{width:60px;height:60px;border-radius:19px}
+  .node svg{width:32px;height:32px}
+  .link{height:2px;min-width:14px}
+}
+@media(max-width:380px){
+  .node{width:52px;height:52px;border-radius:16px}
+  .node svg{width:28px;height:28px}
+  .link{min-width:10px}
 }
 
 .rise{animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
@@ -345,13 +349,13 @@ footer a:hover{color:var(--accent);background:var(--surface)}
 <div id="loader" role="status" aria-label="Loading — tap to skip">
   <div class="intro-stage">
     <div class="intro-flow" aria-hidden="true">
-      <div class="node n1"><span class="ic">Py</span>Python</div>
+      <div class="node n1"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13 6 24l10 11"/><path d="M32 13l10 11-10 11"/><path d="M28 9l-8 30"/></svg></div>
       <div class="link c1"><i></i></div>
-      <div class="node n2"><span class="ic">ML</span>Machine Learning</div>
+      <div class="node n2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12l10 10 10-10M14 12v14l10 10 10-10V12M14 26l20-14M24 22v14"/><circle cx="14" cy="12" r="4.5" fill="var(--surface)"/><circle cx="34" cy="12" r="4.5" fill="var(--surface)"/><circle cx="24" cy="22" r="4.5" fill="var(--surface)"/><circle cx="14" cy="26" r="4.5" fill="var(--surface)"/><circle cx="34" cy="26" r="4.5" fill="var(--surface)"/><circle cx="24" cy="38" r="4.5" fill="var(--surface)"/></svg></div>
       <div class="link c2"><i></i></div>
-      <div class="node n3"><span class="ic">n8n</span>n8n Automation</div>
+      <div class="node n3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24h8M26 24c6 0 4-10 10-12M26 24c6 0 4 10 10 12"/><circle cx="10" cy="24" r="5" fill="var(--surface)"/><circle cx="24" cy="24" r="4" fill="var(--surface)"/><circle cx="39" cy="11" r="5" fill="var(--surface)"/><circle cx="39" cy="37" r="5" fill="var(--surface)"/></svg></div>
       <div class="link c3"><i></i></div>
-      <div class="node n4"><span class="ic">▥</span>Dashboards</div>
+      <div class="node n4"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v34h34"/><path d="M16 34V24M25 34V15M34 34V20" stroke-width="5"/></svg></div>
     </div>
     <div class="intro-hello">
       <div class="intro-hi"><span class="wave" aria-hidden="true">👋</span> Hi, I am Sriram <em>Raja</em></div>
