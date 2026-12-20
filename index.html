@@ -35,26 +35,58 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1220px;margin:0 auto;padding:0 24px}
 @media(max-width:560px){.wrap{padding:0 18px}}
 
-/* ---------- loading screen: brief SR monogram + progress line ---------- */
-#loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;cursor:pointer;
-  animation:loaderFailsafe .5s ease 2.4s forwards}
+/* ---------- intro: calm workflow nodes, then a quiet hello ---------- */
+#loader{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  padding:24px;text-align:center;cursor:pointer;
+  background:radial-gradient(720px 420px at 50% 42%,rgba(255,77,0,.06),transparent 70%),var(--bg);
+  animation:loaderFailsafe .6s ease 4.8s forwards}
 @keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
-#loader.done{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.99);
-  transition:opacity .5s ease,transform .5s ease,visibility .5s}
-.loader-mark{font-size:clamp(56px,10vw,84px);font-weight:900;letter-spacing:-.05em;line-height:1;
-  animation:markIn .7s cubic-bezier(.2,.8,.2,1) both}
-.loader-mark span{color:var(--accent)}
-@keyframes markIn{from{opacity:0;transform:translateY(18px) scale(.94);filter:blur(6px)}
-  to{opacity:1;transform:none;filter:blur(0)}}
-.loader-line{width:168px;height:3px;border-radius:99px;background:var(--line);overflow:hidden}
-.loader-line i{display:block;height:100%;width:100%;border-radius:99px;transform-origin:left;
-  background:linear-gradient(90deg,var(--accent),#ff8a00);
-  animation:lineFill 1.25s cubic-bezier(.3,.7,.3,1) .15s both}
-@keyframes lineFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .6s ease,visibility .6s}
+.intro-stage{position:relative;width:min(920px,100%);min-height:190px;
+  display:flex;align-items:center;justify-content:center}
+.intro-flow{display:flex;align-items:center;justify-content:center;
+  animation:flowOut .55s ease 2.6s forwards}
+@keyframes flowOut{to{opacity:0;transform:translateY(-10px);filter:blur(4px)}}
+.node{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:15px 22px 15px 15px;font-weight:700;font-size:16.5px;letter-spacing:-.02em;
+  white-space:nowrap;box-shadow:0 12px 32px rgba(16,18,22,.06);
+  animation:nodeIn .65s cubic-bezier(.22,.61,.36,1) both}
+.node .ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,77,0,.1);color:var(--accent);
+  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600}
+.node.n1{animation-delay:.1s}.node.n2{animation-delay:.65s}
+.node.n3{animation-delay:1.25s}.node.n4{animation-delay:1.85s}
+@keyframes nodeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.link{width:54px;height:2px;flex:none;border-radius:99px;background:var(--line);overflow:hidden}
+.link i{display:block;width:100%;height:100%;border-radius:99px;background:var(--accent);
+  transform-origin:left;animation:linkFill .5s cubic-bezier(.22,.61,.36,1) both}
+.link.c1 i{animation-delay:.45s}.link.c2 i{animation-delay:1.05s}.link.c3 i{animation-delay:1.65s}
+@keyframes linkFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.intro-hello{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;opacity:0;pointer-events:none;
+  animation:helloIn .7s cubic-bezier(.22,.61,.36,1) 2.85s both}
+@keyframes helloIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.intro-hi{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.intro-hi em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
+.intro-hi .wave{display:inline-block;transform-origin:70% 75%;
+  animation:waveHand 2.6s ease-in-out 3.1s infinite}
+.intro-role{color:var(--muted);font-size:clamp(15px,2.4vw,18px);font-weight:600}
+.intro-skip{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom,0px));
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);opacity:0;animation:skipIn .6s ease 1s forwards}
+@keyframes skipIn{to{opacity:.75}}
+@media(max-width:760px){
+  .intro-stage{min-height:430px}
+  .intro-flow{flex-direction:column}
+  .node{width:min(290px,84vw)}
+  .link{width:2px;height:30px}
+  .link i{transform-origin:top;animation-name:linkFillY}
+  @keyframes linkFillY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+}
 
 .rise{animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
-.rise-1{animation-delay:1.75s}.rise-2{animation-delay:1.87s}.rise-3{animation-delay:1.99s}.rise-4{animation-delay:2.11s}
+.rise-1{animation-delay:3.9s}.rise-2{animation-delay:4.02s}.rise-3{animation-delay:4.14s}.rise-4{animation-delay:4.26s}
 @keyframes riseIn{from{transform:translateY(34px);filter:blur(8px)}to{transform:none;filter:blur(0)}}
 
 /* ---------- nav ---------- */
@@ -309,10 +341,24 @@ footer a:hover{color:var(--accent);background:var(--surface)}
 <div id="cursorGlow" aria-hidden="true"></div>
 
 
-<!-- Loading screen: brief SR monogram, then the page enters -->
-<div id="loader" role="status" aria-label="Loading">
-  <div class="loader-mark" aria-hidden="true">S<span>R</span></div>
-  <div class="loader-line" aria-hidden="true"><i></i></div>
+<!-- Intro: workflow nodes connect gently, a quiet hello, then the page fades in -->
+<div id="loader" role="status" aria-label="Loading — tap to skip">
+  <div class="intro-stage">
+    <div class="intro-flow" aria-hidden="true">
+      <div class="node n1"><span class="ic">Py</span>Python</div>
+      <div class="link c1"><i></i></div>
+      <div class="node n2"><span class="ic">ML</span>Machine Learning</div>
+      <div class="link c2"><i></i></div>
+      <div class="node n3"><span class="ic">n8n</span>n8n Automation</div>
+      <div class="link c3"><i></i></div>
+      <div class="node n4"><span class="ic">▥</span>Dashboards</div>
+    </div>
+    <div class="intro-hello">
+      <div class="intro-hi"><span class="wave" aria-hidden="true">👋</span> Hi, I am Sriram <em>Raja</em></div>
+      <div class="intro-role">AI Automation Engineer at Luxecurio</div>
+    </div>
+  </div>
+  <div class="intro-skip" aria-hidden="true">Tap anywhere to skip</div>
 </div>
 
 <div class="wrap" id="page">
@@ -664,7 +710,7 @@ footer a:hover{color:var(--accent);background:var(--surface)}
 "use strict";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* brief loading screen: SR monogram, then the page enters. Never blocks. */
+/* calm intro: nodes connect, hello, then the page fades in. Skippable, never blocks. */
 var loader = document.getElementById("loader");
 var loaderDone = false;
 function endLoader(){
@@ -684,7 +730,7 @@ function endLoader(){
 if(reduced || !loader){ endLoader(); }
 else{
   loader.addEventListener("click", endLoader);
-  setTimeout(endLoader, 1650);
+  setTimeout(endLoader, 3800);
 }
 
 /* ---------- animated particle background ---------- */
@@ -751,7 +797,7 @@ function runCounters(){
     requestAnimationFrame(step);
   });
 }
-setTimeout(runCounters, reduced ? 0 : 2400);
+setTimeout(runCounters, reduced ? 0 : 4700);
 
 /* ---------- 3D tilt + spotlight on cards, magnetic buttons ---------- */
 if(window.matchMedia("(pointer:fine)").matches && !reduced){
