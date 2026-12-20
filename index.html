@@ -35,72 +35,127 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1220px;margin:0 auto;padding:0 24px}
 @media(max-width:560px){.wrap{padding:0 18px}}
 
-/* ---------- loading screen: doll + project symbols, then reveal ---------- */
+/* ---------- loading screen: one panda, perfectly centered, nothing else ---------- */
 #loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;overflow:hidden;
-  animation:loaderFailsafe .6s ease 5.4s forwards}
+  align-items:center;justify-content:center;padding:24px;text-align:center;overflow:hidden;
+  animation:loaderFailsafe .6s ease 6.9s forwards}
 @keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
-#loader.done{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4%);
-  transition:opacity .65s ease,transform .65s cubic-bezier(.6,0,.2,1),visibility .65s}
-.loader-stage{position:relative;width:min(430px,92vw);height:330px}
-.loader-doll{position:absolute;left:50%;bottom:6px;width:190px;margin-left:-150px;
-  animation:dollWalkIn 1.15s cubic-bezier(.2,.8,.3,1) both}
-@keyframes dollWalkIn{from{transform:translateX(-46vw)}to{transform:translateX(0)}}
-.loader-symbols{position:absolute;right:2%;top:8px;width:150px;height:150px}
-.sym{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;
-  transform:scale(.55) rotate(-8deg) translateY(16px);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.9,.3,1.4)}
-.sym.active{opacity:1;transform:scale(1) rotate(0) translateY(0)}
-.sym svg{width:132px;height:132px;overflow:visible}
-.sym .scan{animation:scanY 1s ease-in-out infinite alternate}
-@keyframes scanY{from{transform:translateY(-26px)}to{transform:translateY(26px)}}
-.sym .pulse{transform-box:fill-box;transform-origin:center;animation:symPulse .8s ease-in-out infinite alternate}
-@keyframes symPulse{from{transform:scale(.82);opacity:.45}to{transform:scale(1.08);opacity:1}}
-.sym .bar{transform-box:fill-box;transform-origin:50% 100%;animation:barGrow .75s cubic-bezier(.2,.9,.3,1.3) infinite alternate}
-.sym .bar:nth-child(2){animation-delay:.14s}.sym .bar:nth-child(3){animation-delay:.28s}
-@keyframes barGrow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-.sym .swing{transform-box:fill-box;transform-origin:15% 15%;animation:tagSwing .7s ease-in-out infinite alternate}
-@keyframes tagSwing{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
-.sym .bob{animation:symBob .8s ease-in-out infinite alternate}
-@keyframes symBob{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
-.loader-doll .speech{top:-34px;left:82px;z-index:2}
-.loader-hi{font-size:clamp(34px,7.5vw,56px);font-weight:900;letter-spacing:-.04em;margin:2px 0 0;
+#loader.done{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.985);
+  transition:opacity .65s ease,transform .65s ease,visibility .65s}
+.loader-stage{position:relative;width:min(430px,92vw);display:flex;flex-direction:column;align-items:center}
+.loader-stage::before{content:"";position:absolute;left:50%;top:44%;width:min(420px,92vw);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,122,40,.15),rgba(255,122,40,.05) 46%,transparent 68%)}
+@media (prefers-color-scheme:dark){.loader-stage::before{background:radial-gradient(circle,rgba(255,122,40,.2),rgba(255,122,40,.06) 46%,transparent 68%)}}
+.panda-wrap{position:relative;width:min(350px,76vw);transform-origin:50% 92%}
+.panda{display:block;width:100%;height:auto;overflow:visible}
+.panda-bang{position:absolute;top:2%;right:9%;font-size:54px;font-weight:900;color:var(--accent);
+  opacity:0;transform:scale(.3) rotate(16deg);pointer-events:none;text-shadow:0 6px 22px rgba(255,77,0,.35)}
+#loader.phase-notice .panda-bang{animation:bangPop .6s cubic-bezier(.2,.9,.3,1.6) both}
+@keyframes bangPop{0%{opacity:0;transform:scale(.3) rotate(16deg)}55%{opacity:1;transform:scale(1.25) rotate(-6deg)}
+  100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+.speech-bubble{position:absolute;top:0;right:-2%;z-index:3;background:var(--ink);color:var(--bg);
+  font-weight:800;font-size:clamp(20px,5vw,26px);padding:13px 24px;border-radius:22px;letter-spacing:-.01em;
+  white-space:nowrap;opacity:0;transform:scale(.5) translateY(14px) rotate(5deg);transform-origin:18% 100%;
+  transition:opacity .3s ease,transform .45s cubic-bezier(.2,.9,.3,1.55);pointer-events:none}
+.speech-bubble::after{content:"";position:absolute;left:24px;bottom:-8px;width:18px;height:18px;
+  background:var(--ink);transform:rotate(45deg);border-radius:4px}
+.speech-bubble.show{opacity:1;transform:scale(1) translateY(0) rotate(2deg)}
+.loader-slot{position:relative;height:96px;width:100%;display:flex;align-items:flex-start;justify-content:center}
+.loader-hi{font-size:clamp(34px,7.5vw,56px);font-weight:900;letter-spacing:-.04em;margin:10px 0 0;
   opacity:0;transform:translateY(18px) scale(.96);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.9,.3,1.3)}
 .loader-hi.show{opacity:1;transform:none}
 .loader-hi em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
-.loader-bar{width:min(320px,76vw);height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:20px}
-.loader-fill{height:100%;width:0;border-radius:99px;
-  background:linear-gradient(90deg,var(--accent),#ff8a00,#ec4899);transition:width .45s cubic-bezier(.2,.8,.2,1)}
-#loader .skip{margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line);
-  border-radius:999px;padding:10px 20px;min-height:40px}
+.loader-dots{position:absolute;top:26px;left:50%;transform:translateX(-50%);display:flex;gap:9px;
+  opacity:0;transition:opacity .35s ease}
+.loader-dots i{width:11px;height:11px;border-radius:50%;background:var(--muted);display:block;
+  animation:dotBounce .62s ease-in-out infinite alternate}
+.loader-dots i:nth-child(2){animation-delay:.14s;background:var(--accent)}
+.loader-dots i:nth-child(3){animation-delay:.28s}
+@keyframes dotBounce{from{transform:translateY(0);opacity:.45}to{transform:translateY(-11px);opacity:1}}
+#loader.phase-wait2 .loader-dots{opacity:1}
+#loader .skip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;
+  padding:10px 20px;min-height:40px;transition:.2s}
 #loader .skip:hover{color:var(--ink);border-color:var(--ink)}
 
-/* ---------- the doll character (drawn SVG, alive) ---------- */
-.doll{display:block;overflow:visible}
-.doll .doll-body{animation:dollBob 1.15s ease-in-out infinite}
-@keyframes dollBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.doll .arm-wave{transform-box:view-box;transform-origin:141px 116px;animation:armWave .62s ease-in-out infinite alternate}
-@keyframes armWave{from{transform:rotate(-16deg)}to{transform:rotate(24deg)}}
-.doll .arm-left{transform-box:view-box;transform-origin:59px 116px;animation:armSway 1.15s ease-in-out infinite alternate}
-@keyframes armSway{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
-.doll .leg-l{transform-box:view-box;transform-origin:86px 186px;animation:legSwing .58s ease-in-out infinite alternate}
-.doll .leg-r{transform-box:view-box;transform-origin:114px 186px;animation:legSwing .58s ease-in-out infinite alternate-reverse}
-@keyframes legSwing{from{transform:rotate(11deg)}to{transform:rotate(-11deg)}}
-.doll .eye{transform-box:fill-box;transform-origin:center;animation:dollBlink 3.4s ease-in-out infinite}
-@keyframes dollBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
-.doll .head{transform-box:view-box;transform-origin:100px 74px;animation:headTilt 2.3s ease-in-out infinite alternate}
-@keyframes headTilt{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
-.doll-shadow{animation:shadowPulse 1.15s ease-in-out infinite}
-@keyframes shadowPulse{0%,100%{transform:scaleX(1);opacity:.16}50%{transform:scaleX(.82);opacity:.1}}
-.speech{position:absolute;background:var(--ink);color:var(--bg);font-weight:800;font-size:19px;
-  padding:10px 18px;border-radius:18px;letter-spacing:-.01em;white-space:nowrap;
-  animation:speechPop .55s cubic-bezier(.2,.9,.3,1.5) .75s both}
-.speech::after{content:"";position:absolute;left:22px;bottom:-7px;width:16px;height:16px;
-  background:var(--ink);transform:rotate(45deg);border-radius:3px}
-@keyframes speechPop{from{opacity:0;transform:scale(.4) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+/* ---------- the panda (layered SVG, squash & stretch) ---------- */
+.panda .p-shadow{transform-box:fill-box;transform-origin:center;opacity:.16;
+  animation:pShadow 1.6s ease-in-out infinite}
+@keyframes pShadow{0%,100%{transform:scaleX(1);opacity:.16}50%{transform:scaleX(.9);opacity:.11}}
+.panda .p-all{transform-box:view-box;transform-origin:160px 330px;animation:pBreath 1.6s ease-in-out infinite}
+@keyframes pBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.014)}}
+.panda .p-head{transform-box:view-box;transform-origin:160px 216px;transition:transform .45s cubic-bezier(.3,.8,.3,1.2)}
+.panda .p-ear{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
+.panda .p-arm{transition:transform .5s cubic-bezier(.3,.8,.3,1.25)}
+.panda .p-arm-l{transform-box:view-box;transform-origin:94px 240px}
+.panda .p-arm-r{transform-box:view-box;transform-origin:226px 240px}
+.panda .p-foot-r{transform-box:view-box;transform-origin:196px 310px}
+.panda .p-eye{transform-box:fill-box;transform-origin:center;transition:transform .28s ease}
+.panda .p-eye-inner{transform-box:fill-box;transform-origin:center;animation:pBlink 3.6s ease-in-out infinite}
+@keyframes pBlink{0%,92%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+.panda .p-pupil{transition:transform .3s ease}
+.panda .p-brow{opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .3s ease}
+.panda .p-blush{opacity:.32;transition:opacity .35s ease}
+.panda .p-mouth{transition:opacity .22s ease}
+.panda .p-mouth-bored,.panda .p-mouth-surprised{opacity:0}
+.panda .p-mouth-happy{opacity:1}
+.panda .p-sigh{opacity:0}
+.panda .p-watch-hand{transform-box:fill-box;transform-origin:0% 100%}
+
+/* phase 1 & 4: WAITING like Mr Bean — look around, tap foot, sigh, check watch */
+#loader.phase-wait .panda .p-head,#loader.phase-wait2 .panda .p-head{animation:headLook 2.25s ease-in-out infinite}
+@keyframes headLook{0%,16%{transform:rotate(-7deg) translateX(-4px)}34%,54%{transform:rotate(7deg) translateX(4px)}
+  70%,86%{transform:rotate(-4deg) translateY(2px)}100%{transform:rotate(-7deg) translateX(-4px)}}
+#loader.phase-wait .panda .p-pupil,#loader.phase-wait2 .panda .p-pupil{animation:pupilLook 2.25s ease-in-out infinite}
+@keyframes pupilLook{0%,16%{transform:translate(-6px,0)}34%,54%{transform:translate(6px,-1px)}
+  70%,86%{transform:translate(-4px,3px)}100%{transform:translate(-6px,0)}}
+#loader.phase-wait .panda .p-eye,#loader.phase-wait2 .panda .p-eye{transform:scaleY(.58)}
+#loader.phase-wait .panda .p-mouth-happy,#loader.phase-wait2 .panda .p-mouth-happy{opacity:0}
+#loader.phase-wait .panda .p-mouth-bored,#loader.phase-wait2 .panda .p-mouth-bored{opacity:1}
+#loader.phase-wait .panda .p-blush,#loader.phase-wait2 .panda .p-blush{opacity:.1}
+#loader.phase-wait .panda .p-foot-r,#loader.phase-wait2 .panda .p-foot-r{animation:footTap .17s ease-in-out infinite alternate}
+@keyframes footTap{from{transform:rotate(0deg)}to{transform:rotate(-17deg) translateY(-2px)}}
+#loader.phase-wait .panda .p-all,#loader.phase-wait2 .panda .p-all{animation:pSway 1.15s ease-in-out infinite alternate}
+@keyframes pSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+#loader.phase-wait .panda .p-sigh{animation:sighPuff 2.25s ease-out infinite}
+@keyframes sighPuff{0%,44%{opacity:0;transform:translate(0,0) scale(.55)}57%{opacity:.85}
+  84%,100%{opacity:0;transform:translate(30px,7px) scale(1.3)}}
+#loader.checking .panda .p-arm-r{transform:rotate(-127deg)}
+#loader.checking .panda .p-head{animation:none;transform:rotate(8deg) translate(5px,7px)}
+#loader.checking .panda .p-pupil{animation:none;transform:translate(5px,4.5px)}
+#loader.checking .panda .p-watch-hand{animation:watchSpin .8s linear infinite}
+@keyframes watchSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* phase 2: ACCIDENTALLY notices you — double-take jump, wide eyes */
+#loader.phase-notice .panda-wrap{animation:pandaJump .58s cubic-bezier(.2,.8,.3,1) both}
+@keyframes pandaJump{0%{transform:scale(1.07,.88) translateY(8px)}38%{transform:scale(.95,1.07) translateY(-30px)}
+  68%{transform:scale(1.06,.9) translateY(2px)}100%{transform:scale(1,1) translateY(0)}}
+#loader.phase-notice .panda .p-head{transform:rotate(-3deg) translateY(-4px)}
+#loader.phase-notice .panda .p-eye{transform:scale(1.28)}
+#loader.phase-notice .panda .p-pupil{transform:scale(.72)}
+#loader.phase-notice .panda .p-brow{opacity:1;transform:translateY(-4px)}
+#loader.phase-notice .panda .p-mouth-happy{opacity:0}
+#loader.phase-notice .panda .p-mouth-surprised{opacity:1}
+#loader.phase-notice .panda .p-ear{transform:scale(1.14) translateY(-4px)}
+#loader.phase-notice .panda .p-arm-l{transform:rotate(34deg)}
+#loader.phase-notice .panda .p-arm-r{transform:rotate(-34deg)}
+
+/* phase 3 & 5: "Hi!" — big wave, happy bounce */
+#loader.phase-hi .panda-wrap,#loader.phase-name .panda-wrap{animation:pandaBounce .46s ease-in-out infinite alternate}
+@keyframes pandaBounce{from{transform:translateY(0) scale(1.015,.985)}to{transform:translateY(-13px) scale(.99,1.015)}}
+#loader.phase-hi .panda .p-arm-l,#loader.phase-name .panda .p-arm-l,
+.hero-panda-wrap.excited .panda .p-arm-l{animation:waveRaise .34s ease-out both,waveArm .27s ease-in-out .34s infinite alternate}
+@keyframes waveRaise{from{transform:rotate(16deg)}to{transform:rotate(140deg)}}
+@keyframes waveArm{from{transform:rotate(126deg)}to{transform:rotate(154deg)}}
+#loader.phase-hi .panda .p-head,#loader.phase-name .panda .p-head{transform:rotate(-5deg)}
+#loader.phase-hi .panda .p-blush,#loader.phase-name .panda .p-blush{opacity:.85}
+#loader.phase-hi .panda .p-eye,#loader.phase-name .panda .p-eye{transform:scaleY(.88)}
+
 
 .rise{animation:riseIn 1s cubic-bezier(.2,.8,.2,1) both}
-.rise-1{animation-delay:3.8s}.rise-2{animation-delay:3.95s}.rise-3{animation-delay:4.1s}.rise-4{animation-delay:4.25s}
+.rise-1{animation-delay:6.05s}.rise-2{animation-delay:6.17s}.rise-3{animation-delay:6.29s}.rise-4{animation-delay:6.41s}
 @keyframes riseIn{from{transform:translateY(38px);filter:blur(9px)}to{transform:none;filter:blur(0)}}
 
 /* ---------- nav ---------- */
@@ -118,14 +173,13 @@ nav{display:flex;align-items:center;gap:20px;padding:26px 0 10px}
 .hero{padding:clamp(36px,7vw,80px) 0 clamp(40px,6vw,72px)}
 .hero-grid{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
-.hero-doll-wrap{position:relative;width:230px;justify-self:center;padding-top:44px;cursor:pointer;
+.hero-panda-wrap{position:relative;width:250px;justify-self:center;padding-top:52px;cursor:pointer;
   background:none;border:none;font-family:inherit}
-.hero-doll-wrap .doll{width:230px;height:auto}
-.hero-doll-wrap .speech{top:0;right:-6px}
-.hero-doll-wrap.jump .doll{animation:dollJump .65s cubic-bezier(.2,.9,.3,1.3)}
-@keyframes dollJump{0%{transform:translateY(0)}38%{transform:translateY(-34px) rotate(-4deg)}
-  68%{transform:translateY(0) scale(1.04,.94)}100%{transform:translateY(0)}}
-@media(max-width:820px){.hero-doll-wrap{width:180px;padding-top:40px}.hero-doll-wrap .doll{width:180px}}
+.hero-panda-wrap .panda{width:250px}
+.hero-panda-wrap .speech-bubble{top:0;right:-14px;opacity:1;transform:scale(1) rotate(2deg)}
+.hero-panda-wrap.jump .panda{animation:pandaJump .62s cubic-bezier(.2,.8,.3,1)}
+.hero-panda-wrap.excited .panda .p-blush{opacity:.85}
+@media(max-width:820px){.hero-panda-wrap{width:200px;padding-top:46px}.hero-panda-wrap .panda{width:200px}}
 h1{font-size:clamp(52px,9.5vw,116px);line-height:.98;letter-spacing:-.045em;font-weight:900;margin:0;text-wrap:balance}
 h1 em{font-family:"Newsreader",serif;font-style:italic;font-weight:500;color:var(--accent)}
 .hero-skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
@@ -359,85 +413,105 @@ footer a:hover{color:var(--accent);background:var(--surface)}
 <div id="cursorGlow" aria-hidden="true"></div>
 
 
-<!-- Loading screen: the doll walks in waving, project symbols cycle, then the page reveals -->
-<div id="loader" role="status" aria-label="Loading Sriram Raja portfolio">
+<!-- Loading screen: one panda waits like Mr Bean, notices you, says hi, waits, then reveals -->
+<div id="loader" class="phase-wait" role="status" aria-label="Loading Sriram Raja portfolio">
   <div class="loader-stage">
-    <div class="loader-doll"><span class="speech">Hi!</span><svg class="doll" viewBox="0 0 200 250" role="img" aria-label="Animated character doll waving hello">
-  <ellipse class="doll-shadow" cx="100" cy="240" rx="54" ry="9" fill="#101216"/>
-  <g class="doll-body">
-    <g class="leg-l"><rect x="75" y="180" width="21" height="46" rx="10" fill="#26324d"/>
-      <ellipse cx="83" cy="230" rx="17" ry="8" fill="#101216"/><ellipse cx="83" cy="233" rx="17" ry="4" fill="#ffffff"/></g>
-    <g class="leg-r"><rect x="104" y="180" width="21" height="46" rx="10" fill="#2e3d5c"/>
-      <ellipse cx="117" cy="230" rx="17" ry="8" fill="#101216"/><ellipse cx="117" cy="233" rx="17" ry="4" fill="#ffffff"/></g>
-    <g class="arm-left">
-      <path d="M62 120 Q42 138 38 160" fill="none" stroke="#e04400" stroke-width="23" stroke-linecap="round"/>
-      <circle cx="37" cy="166" r="13" fill="#b97a4e"/>
+    <div class="panda-wrap">
+      <span class="panda-bang" aria-hidden="true">!</span>
+      <span class="speech-bubble" id="loaderSpeech">Hi!</span>
+      <svg class="panda" viewBox="0 0 320 348" role="img" aria-label="Cute panda waiting, then noticing you and waving hello">
+  <defs>
+    <radialGradient id="faceL" cx="38%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="62%" stop-color="#fdfbf7"/><stop offset="100%" stop-color="#e9e2d6"/>
+    </radialGradient>
+    <radialGradient id="bodyL" cx="40%" cy="26%" r="85%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#faf7f0"/><stop offset="100%" stop-color="#e3dacb"/>
+    </radialGradient>
+    <radialGradient id="darkL" cx="36%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#454b58"/><stop offset="55%" stop-color="#23262e"/><stop offset="100%" stop-color="#101216"/>
+    </radialGradient>
+    <radialGradient id="bellyL" cx="50%" cy="34%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#efe8da"/>
+    </radialGradient>
+  </defs>
+  <ellipse class="p-shadow" cx="160" cy="334" rx="86" ry="12" fill="#101216"/>
+  <g class="p-all">
+    <g class="p-foot p-foot-l">
+      <ellipse cx="108" cy="322" rx="37" ry="17" fill="url(#darkL)"/>
+      <ellipse cx="100" cy="318" rx="15" ry="7" fill="#4a4038" opacity=".55"/>
     </g>
-    <rect x="57" y="106" width="86" height="88" rx="27" fill="#ff4d00"/>
-    <path d="M84 108 Q100 122 116 108 L116 122 Q100 134 84 122 Z" fill="#d63e00"/>
-    <line x1="93" y1="124" x2="90" y2="142" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-    <line x1="107" y1="124" x2="110" y2="142" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-    <rect x="77" y="156" width="46" height="27" rx="11" fill="#e04400"/>
-    <circle cx="100" cy="141" r="7" fill="#ffffff" opacity=".9"/>
-    <g class="arm-wave">
-      <path d="M139 118 Q162 98 168 66" fill="none" stroke="#ff4d00" stroke-width="23" stroke-linecap="round"/>
-      <circle cx="170" cy="54" r="15" fill="#b97a4e"/>
-      <path d="M159 44 L152 30 M170 40 L170 24 M181 44 L188 31" stroke="#b97a4e" stroke-width="7" stroke-linecap="round"/>
+    <g class="p-foot p-foot-r">
+      <ellipse cx="212" cy="322" rx="37" ry="17" fill="url(#darkL)"/>
+      <ellipse cx="220" cy="318" rx="15" ry="7" fill="#4a4038" opacity=".55"/>
     </g>
-    <g class="head">
-      <rect x="90" y="96" width="20" height="18" rx="7" fill="#a56a3f"/>
-      <circle cx="57" cy="71" r="9" fill="#b97a4e"/><circle cx="143" cy="71" r="9" fill="#b97a4e"/>
-      <circle cx="100" cy="67" r="43" fill="#c08452"/>
-      <path d="M56 70 Q51 20 100 20 Q149 20 144 70 Q136 42 114 47 Q94 33 75 47 Q61 54 56 70 Z" fill="#17130f"/>
-      <ellipse cx="73" cy="86" rx="8" ry="5" fill="#ff8a75" opacity=".65"/>
-      <ellipse cx="127" cy="86" rx="8" ry="5" fill="#ff8a75" opacity=".65"/>
-      <rect x="68" y="57" width="29" height="25" rx="10" fill="#ffffff" opacity=".14" stroke="#17130f" stroke-width="3.5"/>
-      <rect x="103" y="57" width="29" height="25" rx="10" fill="#ffffff" opacity=".14" stroke="#17130f" stroke-width="3.5"/>
-      <line x1="97" y1="66" x2="103" y2="66" stroke="#17130f" stroke-width="3.5" stroke-linecap="round"/>
-      <circle class="eye" cx="82" cy="70" r="5" fill="#17130f"/>
-      <circle class="eye" cx="118" cy="70" r="5" fill="#17130f"/>
-      <path d="M86 90 Q100 102 114 90" fill="none" stroke="#17130f" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="160" cy="272" rx="82" ry="64" fill="url(#bodyL)"/>
+    <ellipse cx="160" cy="284" rx="52" ry="44" fill="url(#bellyL)"/>
+    <g class="p-head">
+      <g class="p-ear p-ear-l"><circle cx="80" cy="60" r="36" fill="url(#darkL)"/>
+        <circle cx="80" cy="62" r="19" fill="#57424a"/><circle cx="80" cy="62" r="11" fill="#7a5a63"/></g>
+      <g class="p-ear p-ear-r"><circle cx="240" cy="60" r="36" fill="url(#darkL)"/>
+        <circle cx="240" cy="62" r="19" fill="#57424a"/><circle cx="240" cy="62" r="11" fill="#7a5a63"/></g>
+      <ellipse cx="160" cy="140" rx="104" ry="94" fill="url(#faceL)"/>
+      <ellipse class="p-blush" cx="82" cy="170" rx="17" ry="10" fill="#ff9d9d"/>
+      <ellipse class="p-blush" cx="238" cy="170" rx="17" ry="10" fill="#ff9d9d"/>
+      <ellipse cx="111" cy="134" rx="31" ry="40" fill="url(#darkL)" transform="rotate(-17 111 134)"/>
+      <ellipse cx="209" cy="134" rx="31" ry="40" fill="url(#darkL)" transform="rotate(17 209 134)"/>
+      <path class="p-brow" d="M92 88 Q111 79 130 87" fill="none" stroke="#23262e" stroke-width="6" stroke-linecap="round"/>
+      <path class="p-brow" d="M190 87 Q209 79 228 88" fill="none" stroke="#23262e" stroke-width="6" stroke-linecap="round"/>
+      <g class="p-eye"><g class="p-eye-inner">
+        <ellipse cx="112" cy="132" rx="16" ry="19" fill="#ffffff"/>
+        <g class="p-pupil"><circle cx="112" cy="134" r="9" fill="#101216"/>
+          <circle cx="108.5" cy="129.5" r="3.4" fill="#ffffff"/><circle cx="116" cy="139" r="1.7" fill="#ffffff" opacity=".9"/></g>
+      </g></g>
+      <g class="p-eye"><g class="p-eye-inner">
+        <ellipse cx="208" cy="132" rx="16" ry="19" fill="#ffffff"/>
+        <g class="p-pupil"><circle cx="208" cy="134" r="9" fill="#101216"/>
+          <circle cx="204.5" cy="129.5" r="3.4" fill="#ffffff"/><circle cx="212" cy="139" r="1.7" fill="#ffffff" opacity=".9"/></g>
+      </g></g>
+      <ellipse cx="160" cy="163" rx="11" ry="7.5" fill="#23262e"/>
+      <ellipse cx="156" cy="160.5" rx="4" ry="2.4" fill="#ffffff" opacity=".55"/>
+      <path class="p-mouth p-mouth-bored" d="M147 186 Q162 181 176 185" fill="none" stroke="#23262e" stroke-width="5" stroke-linecap="round"/>
+      <g class="p-mouth p-mouth-surprised">
+        <ellipse cx="160" cy="189" rx="9" ry="12" fill="#7a2e35"/>
+        <ellipse cx="160" cy="195" rx="5.5" ry="4.5" fill="#e8838f"/>
+      </g>
+      <g class="p-mouth p-mouth-happy">
+        <path d="M136 178 Q160 208 184 178 Q160 191 136 178 Z" fill="#7a2e35"/>
+        <path d="M147 193 Q160 201 173 193 Q160 198 147 193 Z" fill="#e8838f"/>
+      </g>
+      <g class="p-sigh" fill="#cfd6e2">
+        <circle cx="192" cy="184" r="7"/><circle cx="204" cy="178" r="9"/><circle cx="217" cy="184" r="6.5"/>
+      </g>
+    </g>
+    <g class="p-arm p-arm-l">
+      <path d="M94 240 Q64 262 58 292" fill="none" stroke="url(#darkL)" stroke-width="34" stroke-linecap="round"/>
+      <circle cx="58" cy="296" r="19" fill="url(#darkL)"/>
+      <ellipse cx="52" cy="290" rx="6" ry="8" fill="#e8a2a8" opacity=".85"/>
+      <ellipse cx="64" cy="288" rx="5" ry="7" fill="#e8a2a8" opacity=".7"/>
+      <ellipse cx="58" cy="302" rx="8" ry="6" fill="#e8a2a8" opacity=".8"/>
+    </g>
+    <g class="p-arm p-arm-r">
+      <path d="M226 240 Q256 262 262 292" fill="none" stroke="url(#darkL)" stroke-width="34" stroke-linecap="round"/>
+      <g class="p-watch">
+        <rect x="238" y="268" width="34" height="15" rx="7" fill="#ff4d00" transform="rotate(38 255 275)"/>
+        <circle cx="255" cy="275" r="14" fill="#101216"/>
+        <circle cx="255" cy="275" r="10.5" fill="#ffffff"/>
+        <line class="p-watch-hand" x1="255" y1="275" x2="255" y2="267" stroke="#101216" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="255" y1="275" x2="261" y2="278" stroke="#ff4d00" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="255" cy="275" r="1.8" fill="#101216"/>
+      </g>
+      <circle cx="262" cy="296" r="19" fill="url(#darkL)"/>
+      <ellipse cx="256" cy="290" rx="6" ry="8" fill="#e8a2a8" opacity=".85"/>
+      <ellipse cx="268" cy="288" rx="5" ry="7" fill="#e8a2a8" opacity=".7"/>
     </g>
   </g>
-</svg></div>
-    <div class="loader-symbols" aria-hidden="true"><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
-<path d="M14 34 V16 Q14 14 16 14 H34 M86 14 H104 Q106 14 106 16 V34 M106 86 V104 Q106 106 104 106 H86 M34 106 H16 Q14 106 14 104 V86" fill="none" stroke="#ff4d00" stroke-width="6" stroke-linecap="round"/>
-<path d="M24 60 Q60 28 96 60 Q60 92 24 60Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
-<circle cx="60" cy="60" r="13" fill="#ff4d00"/><circle cx="60" cy="60" r="5" fill="#fff"/>
-<line class="scan" x1="20" y1="60" x2="100" y2="60" stroke="#ec4899" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="bob">
-<rect x="12" y="22" width="66" height="46" rx="16" fill="#6366f1"/>
-<path d="M30 66 L26 86 L48 68Z" fill="#6366f1"/>
-<circle cx="30" cy="45" r="5" fill="#fff"/><circle cx="45" cy="45" r="5" fill="#fff"/><circle cx="60" cy="45" r="5" fill="#fff"/>
-<rect x="52" y="62" width="58" height="40" rx="15" fill="#ec4899"/>
-<path d="M92 100 L96 116 L76 102Z" fill="#ec4899"/>
-<path d="M64 76 H98 M64 88 H88" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
-<path class="pulse" d="M88 42 Q100 60 88 78" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/>
-<path class="pulse" d="M32 42 Q20 60 32 78" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/>
-<rect x="46" y="14" width="28" height="52" rx="14" fill="#17130f"/>
-<path d="M52 30 H68 M52 42 H68 M52 54 H68" stroke="#ff8a00" stroke-width="4" stroke-linecap="round"/>
-<path d="M34 58 Q34 86 60 86 Q86 86 86 58" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-<line x1="60" y1="86" x2="60" y2="102" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-<line x1="42" y1="106" x2="78" y2="106" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
-<path d="M26 34 H62 M62 34 V52 M62 88 H90" fill="none" stroke="#06b6d4" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
-<circle class="pulse" cx="22" cy="34" r="9" fill="#06b6d4"/>
-<circle class="pulse" cx="94" cy="88" r="9" fill="#ff4d00"/>
-<rect x="30" y="50" width="62" height="44" rx="9" fill="#1d4ed8"/>
-<path d="M34 56 L61 78 L88 56" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
-<rect x="14" y="16" width="92" height="84" rx="12" fill="none" stroke="currentColor" stroke-width="5"/>
-<line x1="14" y1="34" x2="106" y2="34" stroke="currentColor" stroke-width="4"/>
-<circle cx="26" cy="25" r="4" fill="#f43f5e"/><circle cx="40" cy="25" r="4" fill="#f59e0b"/><circle cx="54" cy="25" r="4" fill="#22c55e"/>
-<g><rect class="bar" x="28" y="66" width="14" height="26" rx="4" fill="#7c3aed"/>
-<rect class="bar" x="52" y="54" width="14" height="38" rx="4" fill="#ec4899"/>
-<rect class="bar" x="76" y="44" width="14" height="48" rx="4" fill="#ff4d00"/></g></svg></div><div class="sym"><svg viewBox="0 0 120 120" aria-hidden="true">
-<path d="M18 58 L56 24 L94 58" fill="none" stroke="#166534" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="30" y="56" width="52" height="44" rx="5" fill="#22c55e"/>
-<rect x="48" y="74" width="17" height="26" rx="4" fill="#14532d"/>
-<rect x="36" y="64" width="12" height="12" rx="3" fill="#fef9c3"/>
-<g class="swing"><path d="M84 66 L106 78 L94 102 L72 90 Q68 76 84 66Z" fill="#f59e0b"/>
-<circle cx="84" cy="78" r="5" fill="#fff"/></g></svg></div></div>
+</svg>
+    </div>
+    <div class="loader-slot">
+      <div class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="loader-hi" id="loaderHi">Hi, I'm <em>Sriram Raja</em></p>
+    </div>
   </div>
-  <p class="loader-hi" id="loaderHi">Hi, I'm <em>Sriram Raja</em></p>
-  <div class="loader-bar" aria-hidden="true"><div class="loader-fill" id="loaderFill"></div></div>
   <button class="skip" id="skipLoader" type="button">Skip intro</button>
 </div>
 
@@ -466,43 +540,92 @@ footer a:hover{color:var(--accent);background:var(--surface)}
         <span>Web Development</span><span>Data Dashboards</span>
       </div>
     </div>
-    <button class="hero-doll-wrap rise rise-2" id="dollBtn" type="button" aria-label="The doll says hi, tap it">
-      <span class="speech" id="dollSpeech">Hi!</span>
-<svg class="doll" viewBox="0 0 200 250" role="img" aria-label="Animated character doll waving hello">
-  <ellipse class="doll-shadow" cx="100" cy="240" rx="54" ry="9" fill="#101216"/>
-  <g class="doll-body">
-    <g class="leg-l"><rect x="75" y="180" width="21" height="46" rx="10" fill="#26324d"/>
-      <ellipse cx="83" cy="230" rx="17" ry="8" fill="#101216"/><ellipse cx="83" cy="233" rx="17" ry="4" fill="#ffffff"/></g>
-    <g class="leg-r"><rect x="104" y="180" width="21" height="46" rx="10" fill="#2e3d5c"/>
-      <ellipse cx="117" cy="230" rx="17" ry="8" fill="#101216"/><ellipse cx="117" cy="233" rx="17" ry="4" fill="#ffffff"/></g>
-    <g class="arm-left">
-      <path d="M62 120 Q42 138 38 160" fill="none" stroke="#e04400" stroke-width="23" stroke-linecap="round"/>
-      <circle cx="37" cy="166" r="13" fill="#b97a4e"/>
+    <button class="hero-panda-wrap rise rise-2" id="pandaBtn" type="button" aria-label="The panda says hi, tap it">
+      <span class="speech-bubble show" id="pandaSpeech">Hi!</span>
+<svg class="panda" viewBox="0 0 320 348" role="img" aria-label="Cute panda waving hello">
+  <defs>
+    <radialGradient id="faceH" cx="38%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="62%" stop-color="#fdfbf7"/><stop offset="100%" stop-color="#e9e2d6"/>
+    </radialGradient>
+    <radialGradient id="bodyH" cx="40%" cy="26%" r="85%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#faf7f0"/><stop offset="100%" stop-color="#e3dacb"/>
+    </radialGradient>
+    <radialGradient id="darkH" cx="36%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#454b58"/><stop offset="55%" stop-color="#23262e"/><stop offset="100%" stop-color="#101216"/>
+    </radialGradient>
+    <radialGradient id="bellyH" cx="50%" cy="34%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#efe8da"/>
+    </radialGradient>
+  </defs>
+  <ellipse class="p-shadow" cx="160" cy="334" rx="86" ry="12" fill="#101216"/>
+  <g class="p-all">
+    <g class="p-foot p-foot-l">
+      <ellipse cx="108" cy="322" rx="37" ry="17" fill="url(#darkH)"/>
+      <ellipse cx="100" cy="318" rx="15" ry="7" fill="#4a4038" opacity=".55"/>
     </g>
-    <rect x="57" y="106" width="86" height="88" rx="27" fill="#ff4d00"/>
-    <path d="M84 108 Q100 122 116 108 L116 122 Q100 134 84 122 Z" fill="#d63e00"/>
-    <line x1="93" y1="124" x2="90" y2="142" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-    <line x1="107" y1="124" x2="110" y2="142" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-    <rect x="77" y="156" width="46" height="27" rx="11" fill="#e04400"/>
-    <circle cx="100" cy="141" r="7" fill="#ffffff" opacity=".9"/>
-    <g class="arm-wave">
-      <path d="M139 118 Q162 98 168 66" fill="none" stroke="#ff4d00" stroke-width="23" stroke-linecap="round"/>
-      <circle cx="170" cy="54" r="15" fill="#b97a4e"/>
-      <path d="M159 44 L152 30 M170 40 L170 24 M181 44 L188 31" stroke="#b97a4e" stroke-width="7" stroke-linecap="round"/>
+    <g class="p-foot p-foot-r">
+      <ellipse cx="212" cy="322" rx="37" ry="17" fill="url(#darkH)"/>
+      <ellipse cx="220" cy="318" rx="15" ry="7" fill="#4a4038" opacity=".55"/>
     </g>
-    <g class="head">
-      <rect x="90" y="96" width="20" height="18" rx="7" fill="#a56a3f"/>
-      <circle cx="57" cy="71" r="9" fill="#b97a4e"/><circle cx="143" cy="71" r="9" fill="#b97a4e"/>
-      <circle cx="100" cy="67" r="43" fill="#c08452"/>
-      <path d="M56 70 Q51 20 100 20 Q149 20 144 70 Q136 42 114 47 Q94 33 75 47 Q61 54 56 70 Z" fill="#17130f"/>
-      <ellipse cx="73" cy="86" rx="8" ry="5" fill="#ff8a75" opacity=".65"/>
-      <ellipse cx="127" cy="86" rx="8" ry="5" fill="#ff8a75" opacity=".65"/>
-      <rect x="68" y="57" width="29" height="25" rx="10" fill="#ffffff" opacity=".14" stroke="#17130f" stroke-width="3.5"/>
-      <rect x="103" y="57" width="29" height="25" rx="10" fill="#ffffff" opacity=".14" stroke="#17130f" stroke-width="3.5"/>
-      <line x1="97" y1="66" x2="103" y2="66" stroke="#17130f" stroke-width="3.5" stroke-linecap="round"/>
-      <circle class="eye" cx="82" cy="70" r="5" fill="#17130f"/>
-      <circle class="eye" cx="118" cy="70" r="5" fill="#17130f"/>
-      <path d="M86 90 Q100 102 114 90" fill="none" stroke="#17130f" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="160" cy="272" rx="82" ry="64" fill="url(#bodyH)"/>
+    <ellipse cx="160" cy="284" rx="52" ry="44" fill="url(#bellyH)"/>
+    <g class="p-head">
+      <g class="p-ear p-ear-l"><circle cx="80" cy="60" r="36" fill="url(#darkH)"/>
+        <circle cx="80" cy="62" r="19" fill="#57424a"/><circle cx="80" cy="62" r="11" fill="#7a5a63"/></g>
+      <g class="p-ear p-ear-r"><circle cx="240" cy="60" r="36" fill="url(#darkH)"/>
+        <circle cx="240" cy="62" r="19" fill="#57424a"/><circle cx="240" cy="62" r="11" fill="#7a5a63"/></g>
+      <ellipse cx="160" cy="140" rx="104" ry="94" fill="url(#faceH)"/>
+      <ellipse class="p-blush" cx="82" cy="170" rx="17" ry="10" fill="#ff9d9d"/>
+      <ellipse class="p-blush" cx="238" cy="170" rx="17" ry="10" fill="#ff9d9d"/>
+      <ellipse cx="111" cy="134" rx="31" ry="40" fill="url(#darkH)" transform="rotate(-17 111 134)"/>
+      <ellipse cx="209" cy="134" rx="31" ry="40" fill="url(#darkH)" transform="rotate(17 209 134)"/>
+      <path class="p-brow" d="M92 88 Q111 79 130 87" fill="none" stroke="#23262e" stroke-width="6" stroke-linecap="round"/>
+      <path class="p-brow" d="M190 87 Q209 79 228 88" fill="none" stroke="#23262e" stroke-width="6" stroke-linecap="round"/>
+      <g class="p-eye"><g class="p-eye-inner">
+        <ellipse cx="112" cy="132" rx="16" ry="19" fill="#ffffff"/>
+        <g class="p-pupil"><circle cx="112" cy="134" r="9" fill="#101216"/>
+          <circle cx="108.5" cy="129.5" r="3.4" fill="#ffffff"/><circle cx="116" cy="139" r="1.7" fill="#ffffff" opacity=".9"/></g>
+      </g></g>
+      <g class="p-eye"><g class="p-eye-inner">
+        <ellipse cx="208" cy="132" rx="16" ry="19" fill="#ffffff"/>
+        <g class="p-pupil"><circle cx="208" cy="134" r="9" fill="#101216"/>
+          <circle cx="204.5" cy="129.5" r="3.4" fill="#ffffff"/><circle cx="212" cy="139" r="1.7" fill="#ffffff" opacity=".9"/></g>
+      </g></g>
+      <ellipse cx="160" cy="163" rx="11" ry="7.5" fill="#23262e"/>
+      <ellipse cx="156" cy="160.5" rx="4" ry="2.4" fill="#ffffff" opacity=".55"/>
+      <path class="p-mouth p-mouth-bored" d="M147 186 Q162 181 176 185" fill="none" stroke="#23262e" stroke-width="5" stroke-linecap="round"/>
+      <g class="p-mouth p-mouth-surprised">
+        <ellipse cx="160" cy="189" rx="9" ry="12" fill="#7a2e35"/>
+        <ellipse cx="160" cy="195" rx="5.5" ry="4.5" fill="#e8838f"/>
+      </g>
+      <g class="p-mouth p-mouth-happy">
+        <path d="M136 178 Q160 208 184 178 Q160 191 136 178 Z" fill="#7a2e35"/>
+        <path d="M147 193 Q160 201 173 193 Q160 198 147 193 Z" fill="#e8838f"/>
+      </g>
+      <g class="p-sigh" fill="#cfd6e2">
+        <circle cx="192" cy="184" r="7"/><circle cx="204" cy="178" r="9"/><circle cx="217" cy="184" r="6.5"/>
+      </g>
+    </g>
+    <g class="p-arm p-arm-l">
+      <path d="M94 240 Q64 262 58 292" fill="none" stroke="url(#darkH)" stroke-width="34" stroke-linecap="round"/>
+      <circle cx="58" cy="296" r="19" fill="url(#darkH)"/>
+      <ellipse cx="52" cy="290" rx="6" ry="8" fill="#e8a2a8" opacity=".85"/>
+      <ellipse cx="64" cy="288" rx="5" ry="7" fill="#e8a2a8" opacity=".7"/>
+      <ellipse cx="58" cy="302" rx="8" ry="6" fill="#e8a2a8" opacity=".8"/>
+    </g>
+    <g class="p-arm p-arm-r">
+      <path d="M226 240 Q256 262 262 292" fill="none" stroke="url(#darkH)" stroke-width="34" stroke-linecap="round"/>
+      <g class="p-watch">
+        <rect x="238" y="268" width="34" height="15" rx="7" fill="#ff4d00" transform="rotate(38 255 275)"/>
+        <circle cx="255" cy="275" r="14" fill="#101216"/>
+        <circle cx="255" cy="275" r="10.5" fill="#ffffff"/>
+        <line class="p-watch-hand" x1="255" y1="275" x2="255" y2="267" stroke="#101216" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="255" y1="275" x2="261" y2="278" stroke="#ff4d00" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="255" cy="275" r="1.8" fill="#101216"/>
+      </g>
+      <circle cx="262" cy="296" r="19" fill="url(#darkH)"/>
+      <ellipse cx="256" cy="290" rx="6" ry="8" fill="#e8a2a8" opacity=".85"/>
+      <ellipse cx="268" cy="288" rx="5" ry="7" fill="#e8a2a8" opacity=".7"/>
     </g>
   </g>
 </svg>
@@ -831,20 +954,32 @@ footer a:hover{color:var(--accent);background:var(--surface)}
 "use strict";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* loading screen: doll + cycling project symbols, then reveal. Never blocks. */
+/* loading screen: the panda waits, notices you, says hi, waits, then the page reveals. Never blocks. */
 var loader = document.getElementById("loader");
-var syms = document.querySelectorAll(".loader-symbols .sym");
-var fill = document.getElementById("loaderFill");
+var loaderSpeech = document.getElementById("loaderSpeech");
 var loaderHi = document.getElementById("loaderHi");
 var loaderTimers = [], loaderDone = false;
+function setPhase(name){
+  if(!loader) return;
+  loader.classList.remove("phase-wait","phase-notice","phase-hi","phase-wait2","phase-name");
+  loader.classList.add("phase-" + name);
+}
+function say(text){
+  if(!loaderSpeech) return;
+  if(text){ loaderSpeech.textContent = text; loaderSpeech.classList.add("show"); }
+  else loaderSpeech.classList.remove("show");
+}
 function endLoader(){
   if(loaderDone || !loader) return;
   loaderDone = true;
   loaderTimers.forEach(clearTimeout);
   loader.classList.add("done");
-  var delays = ["0s","0.12s","0.24s","0.36s"];
-  document.querySelectorAll(".rise").forEach(function(el,i){
-    el.style.animationDelay = delays[Math.min(i,3)];
+  var rises = document.querySelectorAll(".rise");
+  rises.forEach(function(el){ el.classList.remove("rise"); });
+  void document.body.offsetWidth;
+  rises.forEach(function(el,i){
+    el.style.animationDelay = (i * 0.12) + "s";
+    el.classList.add("rise");
   });
   runCounters();
   setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); }, 750);
@@ -853,31 +988,35 @@ if(reduced || !loader){ endLoader(); }
 else{
   document.getElementById("skipLoader").addEventListener("click", endLoader);
   loader.addEventListener("click", function(e){ if(e.target === loader) endLoader(); });
-  syms.forEach(function(sym, i){
-    loaderTimers.push(setTimeout(function(){
-      syms.forEach(function(x){ x.classList.remove("active"); });
-      sym.classList.add("active");
-      fill.style.width = ((i+1)/syms.length*84) + "%";
-    }, i*470));
-  });
-  loaderTimers.push(setTimeout(function(){
-    syms.forEach(function(x){ x.classList.remove("active"); });
-    loaderHi.classList.add("show");
-    fill.style.width = "100%";
-  }, syms.length*470 + 120));
-  loaderTimers.push(setTimeout(endLoader, syms.length*470 + 1050));
+  function at(ms, fn){ loaderTimers.push(setTimeout(fn, ms)); }
+  /* 1. waiting impatiently: looking around, foot tapping, sighing, checking its watch */
+  setPhase("wait"); say(null);
+  at(1150, function(){ loader.classList.add("checking"); });
+  /* 2. accidentally notices the visitor: double-take */
+  at(2250, function(){ loader.classList.remove("checking"); setPhase("notice"); say(null); });
+  /* 3. says hi and waves */
+  at(2850, function(){ setPhase("hi"); say("Hi!"); });
+  /* 4. back to waiting while the screen loads */
+  at(4100, function(){ setPhase("wait2"); say("…"); });
+  at(4550, function(){ say(null); loader.classList.add("checking"); });
+  /* 5. name appears, happy wave, fade into the page */
+  at(5300, function(){ loader.classList.remove("checking"); setPhase("name"); loaderHi.classList.add("show"); });
+  at(6200, endLoader);
 }
 
-/* the hero doll: tap it and it jumps and talks */
-var dollBtn = document.getElementById("dollBtn");
-var dollSpeech = document.getElementById("dollSpeech");
-var dollLines = ["Hi!", "Nice to meet you!", "Scroll down!", "See my projects!"];
-var dollLine = 0;
-if(dollBtn){
-  dollBtn.addEventListener("click", function(){
-    dollLine = (dollLine + 1) % dollLines.length;
-    dollSpeech.textContent = dollLines[dollLine];
-    dollBtn.classList.remove("jump"); void dollBtn.offsetWidth; dollBtn.classList.add("jump");
+/* the hero panda: tap it and it jumps, waves and talks */
+var pandaBtn = document.getElementById("pandaBtn");
+var pandaSpeech = document.getElementById("pandaSpeech");
+var pandaLines = ["Hi!", "Nice to meet you!", "Scroll down!", "See my projects!"];
+var pandaLine = 0, pandaTimer = null;
+if(pandaBtn){
+  pandaBtn.addEventListener("click", function(){
+    pandaLine = (pandaLine + 1) % pandaLines.length;
+    pandaSpeech.textContent = pandaLines[pandaLine];
+    pandaBtn.classList.remove("jump","excited"); void pandaBtn.offsetWidth;
+    pandaBtn.classList.add("jump","excited");
+    clearTimeout(pandaTimer);
+    pandaTimer = setTimeout(function(){ pandaBtn.classList.remove("jump","excited"); }, 1100);
   });
 }
 
@@ -945,7 +1084,7 @@ function runCounters(){
     requestAnimationFrame(step);
   });
 }
-setTimeout(runCounters, reduced ? 0 : 4600);
+setTimeout(runCounters, reduced ? 0 : 7000);
 
 /* ---------- 3D tilt + spotlight on cards, magnetic buttons ---------- */
 if(window.matchMedia("(pointer:fine)").matches && !reduced){
